@@ -461,7 +461,7 @@
             padding: 24px;
             border-radius: 16px;
             border: 1px solid #eeeae5;
-            text-align: center;  /* ← ЦЕНТРИРУЕМ ВЕСЬ КАРД */
+            text-align: center;
         }
         .review-card .stars {
             color: #f59e0b;
@@ -471,7 +471,7 @@
             font-style: italic;
             color: #1a1a1a;
             margin-bottom: 12px;
-            text-align: center;  /* ← ЦЕНТРИРУЕМ ТЕКСТ */
+            text-align: center;
         }
         .review-card .author {
             font-weight: 600;
@@ -580,7 +580,7 @@
         }
 
         /* ============================================================
-           MODAL PAYMENT
+           MODAL PAYMENT (с данными клиента)
            ============================================================ */
         .modal-overlay {
             display: none;
@@ -606,6 +606,8 @@
             width: 92%;
             box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
             animation: fadeUp 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
         }
         @keyframes fadeUp {
             from {
@@ -747,6 +749,9 @@
             color: #6a6a6a;
         }
 
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
         @media (max-width: 768px) {
             .burger {
                 display: flex;
@@ -766,6 +771,9 @@
             .reviews-grid {
                 grid-template-columns: 1fr;
             }
+            .modal-box {
+                padding: 24px;
+            }
         }
         @media (max-width: 480px) {
             .menu-grid {
@@ -777,11 +785,17 @@
             .booking-form {
                 padding: 24px;
             }
+            .modal-box {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
     <header>
         <div class="container">
             <div class="logo">La <span>Table</span></div>
@@ -813,6 +827,9 @@
         </div>
     </div>
 
+    <!-- ============================================================
+    HERO
+    ============================================================ -->
     <section class="hero-restaurant">
         <div>
             <h1 class="hero-title">La <span>Table</span></h1>
@@ -821,6 +838,9 @@
         </div>
     </section>
 
+    <!-- ============================================================
+    MENU
+    ============================================================ -->
     <section class="menu-section" id="menu">
         <div class="container">
             <h2 data-lang="menu_title">Наше меню</h2>
@@ -840,6 +860,9 @@
         </div>
     </section>
 
+    <!-- ============================================================
+    ABOUT
+    ============================================================ -->
     <section class="about-section" id="about">
         <div class="container">
             <div class="about-grid">
@@ -855,6 +878,9 @@
         </div>
     </section>
 
+    <!-- ============================================================
+    BOOKING
+    ============================================================ -->
     <section class="booking-section" id="booking">
         <div class="container">
             <h2 data-lang="booking_title">Забронюйте столик</h2>
@@ -883,6 +909,9 @@
         </div>
     </section>
 
+    <!-- ============================================================
+    REVIEWS
+    ============================================================ -->
     <section class="reviews-section" id="reviews">
         <div class="container">
             <h2 data-lang="reviews_title">Відгуки гостей</h2>
@@ -892,6 +921,9 @@
         </div>
     </section>
 
+    <!-- ============================================================
+    REVIEW FORM
+    ============================================================ -->
     <section class="review-form-section" id="writeReview">
         <div class="container">
             <h2 data-lang="review_form_title">Залишити відгук</h2>
@@ -912,6 +944,9 @@
         </div>
     </section>
 
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
     <footer>
         <div class="container">
             <div class="footer-logo">La <span>Table</span></div>
@@ -926,6 +961,9 @@
         </div>
     </footer>
 
+    <!-- ============================================================
+    MODAL PAYMENT (с данными клиента)
+    ============================================================ -->
     <div class="modal-overlay" id="paymentModal">
         <div class="modal-box">
             <div id="paymentForm">
@@ -938,12 +976,21 @@
                     <span class="qty-display" id="qtyDisplay">1</span>
                     <button onclick="changeQty(1)">+</button>
                 </div>
+
+                <!-- ===== ДАННЫЕ КЛИЕНТА ===== -->
+                <input class="card-input" type="text" id="clientName" placeholder="Ваше ім'я *" data-lang="client_name" required />
+                <input class="card-input" type="tel" id="clientPhone" placeholder="Номер телефону *" data-lang="client_phone" required />
+                <input class="card-input" type="text" id="clientAddress" placeholder="Адреса доставки (або 'Самовивіз')" data-lang="client_address" />
+                <textarea class="card-input" id="clientComment" rows="2" placeholder="Коментар до замовлення (алергії, побажання...)" data-lang="client_comment"></textarea>
+                <!-- ========================= -->
+
                 <input class="card-input" type="text" placeholder="Номер картки" data-lang="card_number" value="4242 4242 4242 4242" />
                 <div class="row">
                     <input class="card-input" type="text" placeholder="ММ/РР" data-lang="card_expiry" value="12/26" />
                     <input class="card-input" type="text" placeholder="CVC" data-lang="card_cvc" value="123" />
                 </div>
                 <input class="card-input" type="text" placeholder="Ім'я на картці" data-lang="card_name" value="IVAN IVANOV" />
+
                 <button class="pay-btn" id="payBtn" onclick="processPayment()">
                     <i class="fas fa-lock"></i> <span data-lang="pay_btn">Оплатити</span>
                 </button>
@@ -960,6 +1007,9 @@
         </div>
     </div>
 
+    <!-- ============================================================
+    FIREBASE
+    ============================================================ -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
@@ -1041,7 +1091,11 @@
                 card_name: "Ім'я на картці",
                 out_of_stock: 'Немає в наявності',
                 available: 'В наявності:',
-                portions: 'порцій'
+                portions: 'порцій',
+                client_name: "Ваше ім'я *",
+                client_phone: 'Номер телефону *',
+                client_address: "Адреса доставки (або 'Самовивіз')",
+                client_comment: 'Коментар до замовлення (алергії, побажання...)'
             },
             en: {
                 menu: 'Menu',
@@ -1101,7 +1155,11 @@
                 card_name: 'Name on card',
                 out_of_stock: 'Out of stock',
                 available: 'In stock:',
-                portions: 'portions'
+                portions: 'portions',
+                client_name: 'Your name *',
+                client_phone: 'Phone number *',
+                client_address: "Delivery address (or 'Pickup')",
+                client_comment: 'Order comment (allergies, wishes...)'
             }
         };
 
@@ -1151,7 +1209,6 @@
             const lang = currentLang;
 
             grid.innerHTML = items.map(item => {
-                // ЕСЛИ АНГЛИЙСКОГО НЕТ — ПОКАЗЫВАЕМ УКРАИНСКИЙ
                 const name = lang === 'uk' ? item.name : (item.name_en || item.name);
                 const desc = lang === 'uk' ? item.description : (item.description_en || item.description);
                 const outOfStock = item.stock <= 0;
@@ -1188,7 +1245,7 @@
         });
 
         // ============================================================
-        // 💳 ЗАМОВЛЕННЯ (З ВИБОРОМ КІЛЬКОСТІ)
+        // 💳 ЗАМОВЛЕННЯ (З ВИБОРОМ КІЛЬКОСТІ + ДАНІ КЛІЄНТА)
         // ============================================================
         let selectedItemId = null;
         let selectedQty = 1;
@@ -1215,6 +1272,12 @@
                 ?.pay_btn || 'Оплатити');
             document.getElementById('paymentModal').classList.add('active');
             document.body.style.overflow = 'hidden';
+
+            // Очищаем поля клиента
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientPhone').value = '';
+            document.getElementById('clientAddress').value = '';
+            document.getElementById('clientComment').value = '';
         }
 
         function changeQty(delta) {
@@ -1232,6 +1295,16 @@
         }
 
         async function processPayment() {
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const address = document.getElementById('clientAddress').value.trim();
+            const comment = document.getElementById('clientComment').value.trim();
+
+            if (!name || !phone) {
+                alert('❌ Будь ласка, заповніть ім\'я та номер телефону!');
+                return;
+            }
+
             if (!selectedItemData) return;
             const btn = document.getElementById('payBtn');
             btn.disabled = true;
@@ -1248,6 +1321,10 @@
                         price: selectedItemData.price,
                         quantity: selectedQty,
                         total: totalPrice,
+                        clientName: name,
+                        clientPhone: phone,
+                        clientAddress: address || 'Самовивіз',
+                        clientComment: comment || '—',
                         date: new Date().toISOString(),
                         status: 'paid',
                         source: 'restaurant'
@@ -1261,12 +1338,6 @@
                     document.getElementById('successMsg').style.display = 'block';
 
                     await loadMenu();
-
-                    localStorage.setItem('restaurant_order', JSON.stringify({
-                        item: selectedItemData.name,
-                        qty: selectedQty,
-                        date: new Date().toISOString()
-                    }));
 
                 } catch (error) {
                     alert('❌ Помилка оплати. Спробуйте ще раз.');
@@ -1487,8 +1558,9 @@
         loadReviews();
 
         console.log('🍕 La Table — ресторанний сайт запущено!');
-        console.log('✅ Якщо немає англійського перекладу — показується український текст');
+        console.log('✅ Тепер замовлення містять ім\'я, телефон, адресу та коментар');
         console.log('📝 Відгуки по центру!');
+        console.log('🌍 Переклад працює');
     </script>
 </body>
 </html>
