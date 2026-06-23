@@ -114,13 +114,6 @@
         .btn-logout:hover {
             background: #c0392b;
         }
-        .btn-viewed {
-            background: #8e44ad;
-            color: white;
-        }
-        .btn-viewed:hover {
-            background: #732d91;
-        }
         .hero {
             background: linear-gradient(135deg, #1a1a1a 0%, #3a2a1a 100%);
             color: white;
@@ -223,6 +216,62 @@
             cursor: pointer;
             font-size: 13px;
         }
+        .form-project {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f6f3;
+            border-radius: 16px;
+            border: 2px dashed #dce5ed;
+        }
+        .form-project .full-width {
+            grid-column: 1 / -1;
+        }
+        .form-project label {
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .form-project input,
+        .form-project textarea,
+        .form-project select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #dce5ed;
+            border-radius: 12px;
+            font-size: 15px;
+            background: white;
+        }
+        .form-project input:focus,
+        .form-project textarea:focus,
+        .form-project select:focus {
+            border-color: #d4a373;
+            outline: none;
+        }
+        .form-project .file-input input[type="file"] {
+            padding: 8px 0;
+            border: none;
+            width: 100%;
+        }
+        .form-project .help-text {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 4px;
+        }
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            grid-column: 1 / -1;
+        }
+        .form-actions .btn {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
         .order-item,
         .booking-item,
         .review-item {
@@ -231,6 +280,12 @@
             padding: 14px 18px;
             margin-bottom: 10px;
             background: #fcfbf9;
+            transition: 0.3s;
+        }
+        .order-item:hover,
+        .booking-item:hover,
+        .review-item:hover {
+            border-color: #d4a373;
         }
         .order-item .order-header,
         .booking-item .booking-header,
@@ -299,6 +354,8 @@
             gap: 6px;
             flex-wrap: wrap;
             margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #eeeae5;
         }
         .order-item .order-actions button,
         .booking-item .booking-actions button,
@@ -311,61 +368,23 @@
             font-size: 13px;
             transition: 0.3s;
         }
-        .form-project {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 20px;
-            padding: 20px;
-            background: #f8f6f3;
-            border-radius: 16px;
-            border: 2px dashed #dce5ed;
+        .order-item .order-actions button:hover,
+        .booking-item .booking-actions button:hover,
+        .review-item .review-actions button:hover {
+            transform: scale(1.02);
         }
-        .form-project .full-width {
-            grid-column: 1 / -1;
-        }
-        .form-project label {
-            font-weight: 600;
+        .order-item .order-details,
+        .booking-item .booking-details {
             font-size: 14px;
-            display: block;
-            margin-bottom: 4px;
+            color: #6a6a6a;
+            margin: 4px 0;
         }
-        .form-project input,
-        .form-project textarea,
-        .form-project select {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid #dce5ed;
-            border-radius: 12px;
-            font-size: 15px;
-            background: white;
-        }
-        .form-project input:focus,
-        .form-project textarea:focus,
-        .form-project select:focus {
-            border-color: #d4a373;
-            outline: none;
-        }
-        .form-project .file-input input[type="file"] {
-            padding: 8px 0;
-            border: none;
-            width: 100%;
-        }
-        .form-project .help-text {
+        .order-item .order-date,
+        .booking-item .booking-date,
+        .review-item .review-date {
             font-size: 12px;
-            color: #7f8c8d;
+            color: #94a3b8;
             margin-top: 4px;
-        }
-        .form-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            grid-column: 1 / -1;
-        }
-        .form-actions .btn {
-            flex: 1;
-            min-width: 120px;
-            text-align: center;
         }
         .login-overlay {
             display: none;
@@ -482,6 +501,12 @@
             }
             .login-box {
                 padding: 25px;
+            }
+            .order-item .order-header,
+            .booking-item .booking-header,
+            .review-item .review-header {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
         @media (max-width: 480px) {
@@ -602,7 +627,7 @@
             </div>
         </div>
 
-        <!-- ===== ЗАМОВЛЕННЯ (НОВЕ) ===== -->
+        <!-- ===== ЗАМОВЛЕННЯ ===== -->
         <div class="tab-content" id="tabOrders">
             <div class="panel">
                 <div class="panel-header">
@@ -946,7 +971,7 @@
         }
 
         // ============================================================
-        // 📦 ЗАМОВЛЕННЯ (з повним управлінням)
+        // 📦 ЗАМОВЛЕННЯ (ПОЛНОСТЬЮ ИСПРАВЛЕНЫ)
         // ============================================================
         async function loadOrders() {
             if (!checkAuth()) return;
@@ -960,9 +985,13 @@
                 let html = '';
                 snapshot.forEach(doc => {
                     const data = doc.data();
-                    const status = data.status || 'new';
+                    // ===== ФИКС: 'paid' считаем как 'new' =====
+                    let status = data.status || 'new';
+                    if (status === 'paid') status = 'new';
+
                     const statusMap = { new: 'Нове', approved: 'Прийнято', rejected: 'Відхилено' };
                     const statusClass = { new: 'status-new', approved: 'status-approved', rejected: 'status-rejected' };
+
                     html += `
                             <div class="order-item">
                                 <div class="order-header">
@@ -970,14 +999,14 @@
                                     <span>📞 ${data.clientPhone || '—'}</span>
                                     <span class="order-status ${statusClass[status] || 'status-new'}">${statusMap[status] || 'Нове'}</span>
                                 </div>
-                                <div style="font-size:14px;color:#6a6a6a;margin:4px 0;">
+                                <div class="order-details">
                                     <strong>${data.itemName || 'Без назви'}</strong> × ${data.quantity || 1} = ${data.total || data.price || 0} ₴
                                 </div>
-                                <div style="font-size:14px;color:#6a6a6a;margin:4px 0;">
+                                <div class="order-details">
                                     📍 ${data.clientAddress || 'Самовивіз'}
                                 </div>
-                                ${data.clientComment && data.clientComment !== '—' ? `<div style="font-size:14px;color:#6a6a6a;margin:4px 0;">📝 ${data.clientComment}</div>` : ''}
-                                <div style="font-size:12px;color:#94a3b8;margin-top:4px;">
+                                ${data.clientComment && data.clientComment !== '—' ? `<div class="order-details">📝 ${data.clientComment}</div>` : ''}
+                                <div class="order-date">
                                     ${data.date ? new Date(data.date).toLocaleDateString('uk-UA') + ' ' + new Date(data.date).toLocaleTimeString('uk-UA', {hour:'2-digit',minute:'2-digit'}) : '—'}
                                 </div>
                                 <div class="order-actions">
@@ -1048,8 +1077,11 @@
                                     <span class="booking-date">📞 ${data.phone || '—'}</span>
                                     <span class="booking-status ${statusClass[status] || 'status-new'}">${statusMap[status] || 'Нова'}</span>
                                 </div>
-                                ${data.note && data.note !== '—' ? `<div style="margin-top:4px;font-size:14px;color:#6a6a6a;">📝 ${data.note}</div>` : ''}
-                                <div class="booking-actions">
+                                ${data.note && data.note !== '—' ? `<div class="order-details">📝 ${data.note}</div>` : ''}
+                                <div class="order-date">
+                                    ${data.createdAt ? new Date(data.createdAt).toLocaleDateString('uk-UA') + ' ' + new Date(data.createdAt).toLocaleTimeString('uk-UA', {hour:'2-digit',minute:'2-digit'}) : '—'}
+                                </div>
+                                <div class="order-actions">
                                     ${status === 'new' ? `
                                         <button onclick="updateBookingStatus('${doc.id}', 'viewed')" style="background:#8e44ad;color:white;">👁️ Просмотрено</button>
                                         <button onclick="updateBookingStatus('${doc.id}', 'rejected')" style="background:#e67e22;color:white;">❌ Відхилити</button>
@@ -1115,8 +1147,8 @@
                                     <span class="review-date">${data.date ? new Date(data.date).toLocaleDateString('uk-UA') : '—'}</span>
                                     <span class="review-status ${statusClass[status] || 'status-pending'}">${statusMap[status] || 'На перевірці'}</span>
                                 </div>
-                                <div class="review-text">"${data.text}"</div>
-                                <div class="review-actions">
+                                <div class="review-text" style="margin-top:6px;color:#5a6e7e;font-style:italic;">"${data.text}"</div>
+                                <div class="order-actions">
                                     ${status === 'pending' ? `
                                         <button onclick="updateReviewStatus('${doc.id}', 'approved')" style="background:#27ae60;color:white;">✅ Схвалити</button>
                                         <button onclick="updateReviewStatus('${doc.id}', 'rejected')" style="background:#e67e22;color:white;">❌ Відхилити</button>
@@ -1205,6 +1237,7 @@
         console.log('📦 Замовлення: Прийняти / Відхилити / Видалити');
         console.log('📅 Бронювання: Просмотрено / Відхилити / Видалити');
         console.log('⭐ Відгуки: Схвалити / Відхилити / Видалити');
+        console.log('✅ Статус "paid" автоматично показується як "Нове"');
     </script>
 </body>
 </html>
