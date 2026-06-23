@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Table — Ресторан французької кухні</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fcf9f6;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        h1,
+        h2,
+        h3,
+        .logo,
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            background: #1a1a1a;
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .logo span {
+            color: #d4a373;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #e8e0d8;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: 0.3s;
+            letter-spacing: 0.5px;
+        }
+        nav a:hover {
+            color: #d4a373;
+        }
+        .btn-nav {
+            background: #d4a373;
+            color: #1a1a1a;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-nav:hover {
+            background: #c4956a;
+            transform: scale(1.02);
+        }
+        .lang-selector {
+            display: flex;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px 8px;
+            border-radius: 30px;
+        }
+        .lang-selector button {
+            background: none;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #aaa;
+            transition: 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .lang-selector button:hover {
+            color: #fff;
+        }
+        .lang-selector button.active {
+            background: #d4a373;
+            color: #1a1a1a;
+        }
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .burger span {
+            width: 28px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            background: #1a1a1a;
+            padding: 30px;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            z-index: 99;
+            border-bottom: 2px solid #d4a373;
+        }
+        .mobile-menu.open {
+            display: flex;
+        }
+        .mobile-menu a {
+            color: #e8e0d8;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .mobile-menu a:hover {
+            color: #d4a373;
+        }
+        .mobile-menu .lang-selector {
+            margin-top: 8px;
+        }
+
+        .hero-restaurant {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.7)),
+                url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=900&fit=crop&crop=center') center/cover no-repeat;
+            color: #fff;
+            padding: 60px 20px;
+        }
+        .hero-restaurant .hero-title {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+        .hero-restaurant .hero-title span {
+            color: #d4a373;
+        }
+        .hero-restaurant p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #e8e0d8;
+            font-weight: 300;
+        }
+        .hero-restaurant .btn-hero {
+            background: #d4a373;
+            color: #1a1a1a;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .hero-restaurant .btn-hero:hover {
+            background: #c4956a;
+            transform: scale(1.02);
+        }
+
+        .menu-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+        .menu-section h2 {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .menu-section .subtitle {
+            text-align: center;
+            color: #6a6a6a;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .menu-tabs button {
+            padding: 10px 30px;
+            border: 2px solid #d4a373;
+            border-radius: 40px;
+            background: transparent;
+            color: #1a1a1a;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+        .menu-tabs button.active,
+        .menu-tabs button:hover {
+            background: #d4a373;
+            color: #fff;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .menu-item {
+            background: #fcf9f6;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #eeeae5;
+            transition: 0.3s;
+        }
+        .menu-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+        }
+        .menu-item .item-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: #e8e0d8;
+        }
+        .menu-item .item-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .menu-item .item-desc {
+            color: #6a6a6a;
+            font-size: 14px;
+            margin: 4px 0 8px;
+        }
+        .menu-item .item-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #d4a373;
+        }
+        .menu-item .item-stock {
+            font-size: 13px;
+            color: #6a6a6a;
+            margin: 4px 0 8px;
+        }
+        .menu-item .item-stock span {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        .menu-item .btn-order {
+            margin-top: 12px;
+            padding: 8px 24px;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+        .menu-item .btn-order:hover {
+            background: #d4a373;
+            color: #1a1a1a;
+        }
+        .menu-item .btn-order:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .about-section {
+            padding: 80px 0;
+            background: #fcf9f6;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-grid img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+        }
+        .about-grid h2 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .about-grid p {
+            color: #6a6a6a;
+            margin-bottom: 16px;
+        }
+        .about-grid .highlight {
+            color: #d4a373;
+            font-weight: 600;
+        }
+
+        .booking-section {
+            padding: 80px 0;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .booking-section h2 {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .booking-section .subtitle {
+            text-align: center;
+            color: #b0a094;
+            margin-bottom: 40px;
+        }
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 40px;
+            border-radius: 20px;
+        }
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #3a3a3a;
+            border-radius: 12px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 15px;
+            margin-bottom: 14px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        .booking-form input:focus,
+        .booking-form select:focus,
+        .booking-form textarea:focus {
+            border-color: #d4a373;
+            outline: none;
+        }
+        .booking-form input::placeholder,
+        .booking-form textarea::placeholder {
+            color: #6a6a6a;
+        }
+        .booking-form button {
+            width: 100%;
+            padding: 16px;
+            background: #d4a373;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .booking-form button:hover {
+            background: #c4956a;
+            transform: scale(1.01);
+        }
+        .booking-form .success-msg {
+            display: none;
+            text-align: center;
+            padding: 16px;
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        .reviews-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+        .reviews-section h2 {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .review-card {
+            background: #fcf9f6;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid #eeeae5;
+        }
+        .review-card .stars {
+            color: #f59e0b;
+            margin-bottom: 8px;
+        }
+        .review-card .text {
+            font-style: italic;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+        .review-card .author {
+            font-weight: 600;
+        }
+        .review-card .role {
+            color: #6a6a6a;
+            font-size: 14px;
+        }
+
+        .review-form-section {
+            padding: 60px 0;
+            background: #fcf9f6;
+        }
+        .review-form-section h2 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .review-form-section .subtitle {
+            text-align: center;
+            color: #6a6a6a;
+            margin-bottom: 30px;
+        }
+        .review-form-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+        .review-form-wrapper input,
+        .review-form-wrapper textarea,
+        .review-form-wrapper select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            margin-bottom: 14px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        .review-form-wrapper input:focus,
+        .review-form-wrapper textarea:focus,
+        .review-form-wrapper select:focus {
+            border-color: #d4a373;
+            outline: none;
+        }
+        .review-form-wrapper button {
+            width: 100%;
+            padding: 14px;
+            background: #d4a373;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .review-form-wrapper button:hover {
+            background: #c4956a;
+            transform: scale(1.01);
+        }
+        .review-form-wrapper .success-msg {
+            display: none;
+            text-align: center;
+            padding: 16px;
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #0f0f0f;
+            color: #94a3b8;
+            padding: 40px 0;
+            text-align: center;
+        }
+        footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin: 0 12px;
+            transition: 0.3s;
+        }
+        footer a:hover {
+            color: #d4a373;
+        }
+        footer .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+        }
+        footer .footer-logo span {
+            color: #d4a373;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: #fff;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 440px;
+            width: 92%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            animation: fadeUp 0.4s ease;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .modal-box .modal-icon {
+            text-align: center;
+            font-size: 48px;
+            color: #d4a373;
+            margin-bottom: 8px;
+        }
+        .modal-box h3 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .modal-box .order-summary {
+            text-align: center;
+            color: #6a6a6a;
+            margin-bottom: 12px;
+        }
+        .modal-box .total {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .modal-box .qty-control {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .modal-box .qty-control button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #d4a373;
+            background: transparent;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 700;
+        }
+        .modal-box .qty-control button:hover {
+            background: #d4a373;
+            color: #fff;
+        }
+        .modal-box .qty-control .qty-display {
+            font-size: 24px;
+            font-weight: 700;
+            min-width: 40px;
+            text-align: center;
+        }
+        .modal-box .card-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        .modal-box .card-input:focus {
+            border-color: #d4a373;
+            outline: none;
+        }
+        .modal-box .row {
+            display: flex;
+            gap: 12px;
+        }
+        .modal-box .row .card-input {
+            flex: 1;
+        }
+        .modal-box .pay-btn {
+            width: 100%;
+            padding: 16px;
+            background: #d4a373;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-box .pay-btn:hover {
+            background: #c4956a;
+            transform: scale(1.01);
+        }
+        .modal-box .pay-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .modal-box .close-btn {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .modal-box .close-btn:hover {
+            color: #1e293b;
+        }
+        .modal-box .secure {
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 12px;
+        }
+        .modal-box .secure i {
+            color: #22c55e;
+        }
+        .modal-box .success-msg {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .modal-box .success-msg .icon {
+            font-size: 64px;
+            color: #22c55e;
+        }
+        .modal-box .success-msg h3 {
+            margin-top: 8px;
+        }
+        .modal-box .success-msg p {
+            color: #6a6a6a;
+        }
+
+        @media (max-width: 768px) {
+            .burger {
+                display: flex;
+            }
+            nav {
+                display: none;
+            }
+            .hero-restaurant .hero-title {
+                font-size: 38px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-restaurant .hero-title {
+                font-size: 28px;
+            }
+            .booking-form {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">La <span>Table</span></div>
+            <nav>
+                <a href="#menu">Меню</a>
+                <a href="#about">Про нас</a>
+                <a href="#reviews">Відгуки</a>
+                <a href="#booking">Бронювання</a>
+                <button class="btn-nav" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Забронювати</button>
+                <div class="lang-selector">
+                    <button class="active" data-lang="uk">UA</button>
+                    <button data-lang="en">EN</button>
+                </div>
+            </nav>
+            <button class="burger" id="burgerBtn" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#menu" onclick="closeMobileMenu()">Меню</a>
+        <a href="#about" onclick="closeMobileMenu()">Про нас</a>
+        <a href="#reviews" onclick="closeMobileMenu()">Відгуки</a>
+        <a href="#booking" onclick="closeMobileMenu()">Бронювання</a>
+        <div class="lang-selector">
+            <button class="active" data-lang="uk">UA</button>
+            <button data-lang="en">EN</button>
+        </div>
+    </div>
+
+    <section class="hero-restaurant">
+        <div>
+            <h1 class="hero-title">La <span>Table</span></h1>
+            <p>Французька кухня в самому серці міста. Затишок, вишуканість та гастрономічне задоволення.</p>
+            <button class="btn-hero" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Дивитися меню</button>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2>Наше меню</h2>
+            <p class="subtitle">Авторські страви від шеф-кухаря з найкращих продуктів</p>
+
+            <div class="menu-tabs" id="menuTabs">
+                <button class="active" data-category="all">Усі</button>
+                <button data-category="закуски">Закуски</button>
+                <button data-category="основне">Основне</button>
+                <button data-category="десерти">Десерти</button>
+                <button data-category="напої">Напої</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Загружается из Firebase -->
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&h=600&fit=crop&crop=center" alt="Інтер'єр ресторану" />
+                <div>
+                    <h2>Про ресторан <span class="highlight">La Table</span></h2>
+                    <p>Ми створюємо простір, де кожен гість почувається особливим. Французька кухня у нашому виконанні — це поєднання класичних рецептів та сучасних технологій.</p>
+                    <p>Інгредієнти ми обираємо з любов'ю: тільки свіжі, сезонні продукти від найкращих фермерів. Кожна страва — це маленький витвір мистецтва.</p>
+                    <p><span class="highlight">Години роботи:</span> Щодня з 12:00 до 23:00</p>
+                    <p><span class="highlight">Адреса:</span> вул. Французька, 15, Париж</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <h2>Забронюйте столик</h2>
+            <p class="subtitle">Ми чекаємо на вас! Заповніть форму, і ми підтвердимо бронювання протягом години.</p>
+
+            <div class="booking-form" id="bookingForm">
+                <input type="text" id="bookingName" placeholder="Ваше ім'я *" required />
+                <input type="tel" id="bookingPhone" placeholder="Номер телефону *" required />
+                <input type="email" id="bookingEmail" placeholder="Email" />
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <input type="date" id="bookingDate" style="flex:1;" />
+                    <input type="time" id="bookingTime" style="flex:1;" />
+                </div>
+                <select id="bookingGuests">
+                    <option value="1">1 гість</option>
+                    <option value="2" selected>2 гостя</option>
+                    <option value="3">3 гостя</option>
+                    <option value="4">4 гостя</option>
+                    <option value="5">5 гостей</option>
+                    <option value="6+">6+ гостей</option>
+                </select>
+                <textarea id="bookingNote" rows="3" placeholder="Особливі побажання (алергії, особливі дати...)"></textarea>
+                <button type="button" onclick="submitBooking()">Забронювати</button>
+                <div class="success-msg" id="bookingSuccess">✅ Бронювання надіслано! Ми зв'яжемося з вами.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <h2>Відгуки гостей</h2>
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Загружаются из Firebase -->
+            </div>
+        </div>
+    </section>
+
+    <section class="review-form-section" id="writeReview">
+        <div class="container">
+            <h2>Залишити відгук</h2>
+            <p class="subtitle">Поділіться враженням про наш ресторан</p>
+            <div class="review-form-wrapper">
+                <input type="text" id="reviewName" placeholder="Ваше ім'я *" />
+                <select id="reviewRating">
+                    <option value="5">⭐⭐⭐⭐⭐</option>
+                    <option value="4">⭐⭐⭐⭐</option>
+                    <option value="3">⭐⭐⭐</option>
+                    <option value="2">⭐⭐</option>
+                    <option value="1">⭐</option>
+                </select>
+                <textarea id="reviewText" rows="4" placeholder="Ваш відгук..."></textarea>
+                <button onclick="submitReview()">Надіслати відгук</button>
+                <div class="success-msg" id="reviewSuccess">✅ Дякуємо! Ваш відгук надіслано на перевірку.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">La <span>Table</span></div>
+            <p style="margin:16px 0 12px;">вул. Французька, 15, Париж | +33 7 80 30 46 79</p>
+            <p>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+            </p>
+            <p style="margin-top:16px; font-size:13px; opacity:0.6;">© 2025 La Table. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-box">
+            <div id="paymentForm">
+                <div class="modal-icon"><i class="fas fa-credit-card"></i></div>
+                <h3>Оформлення замовлення</h3>
+                <div class="order-summary" id="orderSummary">Стейк Рібай — 2400 ₴</div>
+                <div class="total" id="totalAmount">2400 ₴</div>
+                <div class="qty-control">
+                    <button onclick="changeQty(-1)">−</button>
+                    <span class="qty-display" id="qtyDisplay">1</span>
+                    <button onclick="changeQty(1)">+</button>
+                </div>
+                <input class="card-input" type="text" placeholder="Номер картки" value="4242 4242 4242 4242" />
+                <div class="row">
+                    <input class="card-input" type="text" placeholder="ММ/РР" value="12/26" />
+                    <input class="card-input" type="text" placeholder="CVC" value="123" />
+                </div>
+                <input class="card-input" type="text" placeholder="Ім'я на картці" value="IVAN IVANOV" />
+                <button class="pay-btn" id="payBtn" onclick="processPayment()">
+                    <i class="fas fa-lock"></i> Оплатити
+                </button>
+                <div class="secure"><i class="fas fa-shield-alt"></i> Захищене з'єднання</div>
+                <div class="close-btn" onclick="closePayment()">Скасувати</div>
+            </div>
+
+            <div class="success-msg" id="successMsg">
+                <div class="icon"><i class="fas fa-check-circle"></i></div>
+                <h3>Замовлення оформлено! 🎉</h3>
+                <p>Дякуємо! Ми готуємо ваше замовлення. Чекаємо на вас у ресторані.</p>
+                <button class="pay-btn" onclick="closePayment()" style="margin-top:16px;">Чудово!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // ============================================================
+        // 🔥 FIREBASE (ТВОЙ НОВЫЙ ПРОЕКТ)
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyDbiy_fGMM9RWlpXaHZEljqOFXV2c4B2Ek",
+            authDomain: "la-table-5753f.firebaseapp.com",
+            projectId: "la-table-5753f",
+            storageBucket: "la-table-5753f.firebasestorage.app",
+            messagingSenderId: "732930168041",
+            appId: "1:732930168041:web:3866ef7a778de95967cc78"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // ============================================================
+        // 📋 ПЕРЕКЛАДИ
+        // ============================================================
+        const translations = {
+            uk: {
+                order_btn: 'Замовити',
+                out_of_stock: 'Немає в наявності'
+            },
+            en: {
+                order_btn: 'Order',
+                out_of_stock: 'Out of stock'
+            }
+        };
+
+        let currentLang = 'uk';
+
+        // ============================================================
+        // 🍕 ЗАГРУЗКА МЕНЮ З FIREBASE
+        // ============================================================
+        let menuItems = [];
+
+        async function loadMenu() {
+            try {
+                const snapshot = await db.collection('menu').orderBy('category').get();
+                menuItems = [];
+                snapshot.forEach(doc => {
+                    menuItems.push({ id: doc.id, ...doc.data() });
+                });
+                renderMenu('all');
+            } catch (e) {
+                console.error('Помилка завантаження меню:', e);
+                document.getElementById('menuGrid').innerHTML =
+                    '<p style="text-align:center;padding:40px;color:#6a6a6a;">Помилка завантаження меню. Спробуйте оновити сторінку.</p>';
+            }
+        }
+
+        function renderMenu(category) {
+            const grid = document.getElementById('menuGrid');
+            const items = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+
+            if (items.length === 0) {
+                grid.innerHTML =
+                    '<p style="text-align:center;padding:40px;color:#6a6a6a;">Страв у цій категорії поки немає.</p>';
+                return;
+            }
+
+            grid.innerHTML = items.map(item => {
+                const outOfStock = item.stock <= 0;
+                const btnText = outOfStock ?
+                    (translations[currentLang]?.out_of_stock || 'Немає в наявності') :
+                    (translations[currentLang]?.order_btn || 'Замовити');
+                return `
+                        <div class="menu-item">
+                            <img class="item-image" src="${item.image || 'https://via.placeholder.com/400x300/1a1a1a/ffffff?text=?'}" alt="${item.name}" />
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-desc">${item.description || ''}</div>
+                            <div class="item-price">${item.price} ₴</div>
+                            <div class="item-stock">${outOfStock ? '❌ Немає в наявності' : `✅ В наявності: <span>${item.stock}</span> порцій`}</div>
+                            <button class="btn-order" onclick="openPayment('${item.id}')" ${outOfStock ? 'disabled' : ''}>
+                                ${btnText}
+                            </button>
+                        </div>
+                    `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 🔍 ФІЛЬТРИ МЕНЮ
+        // ============================================================
+        document.querySelectorAll('#menuTabs button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('#menuTabs button').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderMenu(this.dataset.category);
+            });
+        });
+
+        // ============================================================
+        // 💳 ЗАМОВЛЕННЯ (З ВИБОРОМ КІЛЬКОСТІ)
+        // ============================================================
+        let selectedItemId = null;
+        let selectedQty = 1;
+        let selectedItemData = null;
+
+        function openPayment(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+            if (item.stock <= 0) return;
+
+            selectedItemId = itemId;
+            selectedItemData = item;
+            selectedQty = 1;
+
+            document.getElementById('orderSummary').textContent = `${item.name} — ${item.price} ₴`;
+            document.getElementById('totalAmount').textContent = `${item.price * selectedQty} ₴`;
+            document.getElementById('qtyDisplay').textContent = selectedQty;
+            document.getElementById('paymentForm').style.display = 'block';
+            document.getElementById('successMsg').style.display = 'none';
+            document.getElementById('payBtn').disabled = false;
+            document.getElementById('payBtn').innerHTML = '<i class="fas fa-lock"></i> Оплатити';
+            document.getElementById('paymentModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function changeQty(delta) {
+            if (!selectedItemData) return;
+            const newQty = selectedQty + delta;
+            if (newQty < 1 || newQty > selectedItemData.stock) return;
+            selectedQty = newQty;
+            document.getElementById('qtyDisplay').textContent = selectedQty;
+            document.getElementById('totalAmount').textContent = `${selectedItemData.price * selectedQty} ₴`;
+        }
+
+        function closePayment() {
+            document.getElementById('paymentModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        async function processPayment() {
+            if (!selectedItemData) return;
+            const btn = document.getElementById('payBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Обробка...';
+
+            const totalPrice = selectedItemData.price * selectedQty;
+
+            setTimeout(async () => {
+                try {
+                    // Зберігаємо замовлення
+                    await db.collection('orders').add({
+                        itemId: selectedItemId,
+                        itemName: selectedItemData.name,
+                        price: selectedItemData.price,
+                        quantity: selectedQty,
+                        total: totalPrice,
+                        date: new Date().toISOString(),
+                        status: 'paid',
+                        source: 'restaurant'
+                    });
+
+                    // Оновлюємо кількість у меню
+                    await db.collection('menu').doc(selectedItemId).update({
+                        stock: selectedItemData.stock - selectedQty
+                    });
+
+                    document.getElementById('paymentForm').style.display = 'none';
+                    document.getElementById('successMsg').style.display = 'block';
+
+                    // Оновлюємо меню
+                    await loadMenu();
+
+                    localStorage.setItem('restaurant_order', JSON.stringify({
+                        item: selectedItemData.name,
+                        qty: selectedQty,
+                        date: new Date().toISOString()
+                    }));
+
+                } catch (error) {
+                    alert('❌ Помилка оплати. Спробуйте ще раз.');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-lock"></i> Оплатити';
+                }
+            }, 1500);
+        }
+
+        // ============================================================
+        // 📅 БРОНЮВАННЯ
+        // ============================================================
+        async function submitBooking() {
+            const name = document.getElementById('bookingName').value.trim();
+            const phone = document.getElementById('bookingPhone').value.trim();
+            const email = document.getElementById('bookingEmail').value.trim();
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const guests = document.getElementById('bookingGuests').value;
+            const note = document.getElementById('bookingNote').value.trim();
+
+            if (!name || !phone || !date || !time) {
+                alert('❌ Заповніть всі обов\'язкові поля!');
+                return;
+            }
+
+            try {
+                await db.collection('bookings').add({
+                    name,
+                    phone,
+                    email: email || '—',
+                    date,
+                    time,
+                    guests,
+                    note: note || '—',
+                    status: 'new',
+                    createdAt: new Date().toISOString(),
+                    source: 'restaurant'
+                });
+
+                document.getElementById('bookingSuccess').style.display = 'block';
+                document.getElementById('bookingForm').querySelectorAll('input, textarea, select').forEach(el => {
+                    if (el.id !== 'bookingSuccess') el.value = '';
+                });
+                setTimeout(() => {
+                    document.getElementById('bookingSuccess').style.display = 'none';
+                }, 5000);
+            } catch (error) {
+                alert('❌ Помилка відправки. Спробуйте ще раз.');
+            }
+        }
+
+        // ============================================================
+        // ⭐ ВІДГУКИ
+        // ============================================================
+        async function loadReviews() {
+            try {
+                const snapshot = await db.collection('reviews')
+                    .where('status', '==', 'approved')
+                    .orderBy('createdAt', 'desc')
+                    .get();
+
+                const grid = document.getElementById('reviewsGrid');
+
+                if (snapshot.empty) {
+                    grid.innerHTML =
+                        '<p style="text-align:center;padding:20px;color:#6a6a6a;">Відгуків поки немає. Будьте першим!</p>';
+                    return;
+                }
+
+                let html = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const stars = '⭐'.repeat(data.rating) + '☆'.repeat(5 - data.rating);
+                    html += `
+                            <div class="review-card">
+                                <div class="stars">${stars}</div>
+                                <div class="text">"${data.text}"</div>
+                                <div class="author">${data.name}</div>
+                                <div class="role">${data.date ? new Date(data.date).toLocaleDateString('uk-UA') : ''}</div>
+                            </div>
+                        `;
+                });
+                grid.innerHTML = html;
+            } catch (e) {
+                console.error('Помилка завантаження відгуків:', e);
+            }
+        }
+
+        async function submitReview() {
+            const name = document.getElementById('reviewName').value.trim();
+            const rating = parseInt(document.getElementById('reviewRating').value);
+            const text = document.getElementById('reviewText').value.trim();
+
+            if (!name || !text) {
+                alert('❌ Заповніть ім\'я та текст відгуку!');
+                return;
+            }
+
+            try {
+                await db.collection('reviews').add({
+                    name,
+                    rating,
+                    text,
+                    date: new Date().toISOString(),
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                });
+
+                document.getElementById('reviewName').value = '';
+                document.getElementById('reviewText').value = '';
+                document.getElementById('reviewRating').value = '5';
+                document.getElementById('reviewSuccess').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('reviewSuccess').style.display = 'none';
+                }, 5000);
+            } catch (error) {
+                alert('❌ Помилка відправки. Спробуйте ще раз.');
+            }
+        }
+
+        // ============================================================
+        // 🍔 БУРГЕР-МЕНЮ
+        // ============================================================
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        burgerBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        function closeMobileMenu() {
+            burgerBtn.classList.remove('active');
+            mobileMenu.classList.remove('open');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('header') && !e.target.closest('.mobile-menu')) {
+                closeMobileMenu();
+            }
+        });
+
+        // ============================================================
+        // 🔄 ЗАКРИТТЯ МОДАЛКИ
+        // ============================================================
+        document.getElementById('paymentModal').addEventListener('click', function(e) {
+            if (e.target === this) closePayment();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closePayment();
+        });
+
+        // ============================================================
+        // 🚀 ЗАПУСК
+        // ============================================================
+        loadMenu();
+        loadReviews();
+
+        console.log('🍕 La Table — ресторанний сайт запущено!');
+        console.log('📦 Firebase проект: la-table-5753f');
+        console.log('📋 Колекції: menu, orders, bookings, reviews');
+        console.log('💳 Тестова картка: 4242 4242 4242 4242');
+        console.log('✅ Ви можете керувати меню через адмінку!');
+    </script>
+</body>
+</html>
