@@ -150,15 +150,6 @@
         .panel-header h2 {
             font-size: 22px;
         }
-        .panel-header .badge {
-            background: #e74c3c;
-            color: white;
-            border-radius: 50%;
-            padding: 2px 10px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-left: 8px;
-        }
         .tabs {
             display: flex;
             gap: 10px;
@@ -199,6 +190,126 @@
         }
         .tab-content.active {
             display: block;
+        }
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .menu-table th {
+            text-align: left;
+            padding: 10px 8px;
+            background: #f8f6f3;
+            border-bottom: 2px solid #dce5ed;
+        }
+        .menu-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #eeeae5;
+            vertical-align: middle;
+        }
+        .menu-table .item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .menu-table .actions {
+            display: flex;
+            gap: 6px;
+        }
+        .menu-table .actions button {
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .order-item,
+        .booking-item,
+        .review-item {
+            border: 1px solid #eeeae5;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: #fcfbf9;
+        }
+        .order-item .order-header,
+        .booking-item .booking-header,
+        .review-item .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .order-item .order-name,
+        .booking-item .booking-name,
+        .review-item .review-name {
+            font-weight: 700;
+            font-size: 17px;
+        }
+        .order-item .order-status,
+        .booking-item .booking-status,
+        .review-item .review-status {
+            display: inline-block;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .order-status.status-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .order-status.status-approved {
+            background: #d5f5e3;
+            color: #1a7a42;
+        }
+        .order-status.status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .booking-status.status-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .booking-status.status-viewed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .booking-status.status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .review-status.status-pending {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        .review-status.status-approved {
+            background: #d5f5e3;
+            color: #1a7a42;
+        }
+        .review-status.status-rejected {
+            background: #fadbd8;
+            color: #922b21;
+        }
+        .order-item .order-actions,
+        .booking-item .booking-actions,
+        .review-item .review-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .order-item .order-actions button,
+        .booking-item .booking-actions button,
+        .review-item .review-actions button {
+            border: none;
+            padding: 5px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: 0.3s;
         }
         .form-project {
             display: grid;
@@ -255,137 +366,6 @@
             flex: 1;
             min-width: 120px;
             text-align: center;
-        }
-        .menu-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .menu-table th {
-            text-align: left;
-            padding: 10px 8px;
-            background: #f8f6f3;
-            border-bottom: 2px solid #dce5ed;
-        }
-        .menu-table td {
-            padding: 10px 8px;
-            border-bottom: 1px solid #eeeae5;
-            vertical-align: middle;
-        }
-        .menu-table .item-img {
-            width: 60px;
-            height: 60px;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-        .menu-table .actions {
-            display: flex;
-            gap: 6px;
-        }
-        .menu-table .actions button {
-            border: none;
-            padding: 5px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .review-item,
-        .booking-item,
-        .order-item {
-            border: 1px solid #eeeae5;
-            border-radius: 12px;
-            padding: 14px 18px;
-            margin-bottom: 10px;
-            background: #fcfbf9;
-        }
-        .review-item .review-header,
-        .booking-item .booking-header,
-        .order-item .order-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .review-item .review-name,
-        .booking-item .booking-name,
-        .order-item .order-name {
-            font-weight: 700;
-            font-size: 17px;
-        }
-        .review-item .review-stars {
-            color: #f39c12;
-            font-size: 16px;
-        }
-        .review-item .review-date,
-        .booking-item .booking-date,
-        .order-item .order-date {
-            color: #7f8c8d;
-            font-size: 13px;
-        }
-        .review-item .review-text {
-            margin-top: 6px;
-            color: #5a6e7e;
-            font-style: italic;
-        }
-        .review-item .review-status,
-        .booking-item .booking-status,
-        .order-item .order-status {
-            display: inline-block;
-            padding: 2px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-        .review-status.status-pending {
-            background: #fef9e7;
-            color: #b7950b;
-        }
-        .review-status.status-approved {
-            background: #d5f5e3;
-            color: #1a7a42;
-        }
-        .review-status.status-rejected {
-            background: #fadbd8;
-            color: #922b21;
-        }
-        .booking-status.status-new {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-        .booking-status.status-viewed {
-            background: #d1fae5;
-            color: #065f46;
-        }
-        .booking-status.status-rejected {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-        .order-status.status-paid {
-            background: #d5f5e3;
-            color: #1a7a42;
-        }
-        .order-status.status-pending {
-            background: #fef9e7;
-            color: #b7950b;
-        }
-        .review-item .review-actions,
-        .booking-item .booking-actions,
-        .order-item .order-actions {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-top: 8px;
-        }
-        .review-item .review-actions button,
-        .booking-item .booking-actions button,
-        .order-item .order-actions button {
-            border: none;
-            padding: 5px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 13px;
-            transition: 0.3s;
         }
         .login-overlay {
             display: none;
@@ -622,7 +602,7 @@
             </div>
         </div>
 
-        <!-- ===== ЗАМОВЛЕННЯ ===== -->
+        <!-- ===== ЗАМОВЛЕННЯ (НОВЕ) ===== -->
         <div class="tab-content" id="tabOrders">
             <div class="panel">
                 <div class="panel-header">
@@ -816,39 +796,38 @@
             }
         }
 
-        function fileToBase64(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = error => reject(error);
-            });
+        async function editItem(id) {
+            if (!checkAuth()) return;
+            try {
+                const doc = await db.collection('menu').doc(id).get();
+                if (!doc.exists) return;
+                const data = doc.data();
+                document.getElementById('itemForm').style.display = 'grid';
+                document.getElementById('editItemId').value = id;
+                document.getElementById('itemName').value = data.name || '';
+                document.getElementById('itemNameEn').value = data.name_en || '';
+                document.getElementById('itemCategory').value = data.category || 'закуски';
+                document.getElementById('itemDesc').value = data.description || '';
+                document.getElementById('itemDescEn').value = data.description_en || '';
+                document.getElementById('itemPrice').value = data.price || '';
+                document.getElementById('itemStock').value = data.stock || '';
+                document.getElementById('itemImage').value = '';
+                document.getElementById('saveItemBtn').textContent = '💾 Зберегти';
+                document.getElementById('showAddForm').style.display = 'none';
+            } catch (e) {
+                alert('Помилка завантаження страви');
+            }
         }
 
-        async function compressImage(file, maxWidth = 800, quality = 0.7) {
-            return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const img = new Image();
-                    img.onload = function() {
-                        const canvas = document.createElement('canvas');
-                        let width = img.width;
-                        let height = img.height;
-                        if (width > maxWidth) {
-                            height = (height * maxWidth) / width;
-                            width = maxWidth;
-                        }
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-                        const compressed = canvas.toDataURL('image/jpeg', quality);
-                        resolve(compressed);
-                    };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
+        async function deleteItem(id) {
+            if (!checkAuth()) return;
+            if (!confirm('Видалити цю страву?')) return;
+            try {
+                await db.collection('menu').doc(id).delete();
+                loadMenuItems();
+            } catch (e) {
+                alert('Помилка видалення');
+            }
         }
 
         document.getElementById('showAddForm').addEventListener('click', function() {
@@ -931,42 +910,43 @@
             }
         });
 
-        async function editItem(id) {
-            if (!checkAuth()) return;
-            try {
-                const doc = await db.collection('menu').doc(id).get();
-                if (!doc.exists) return;
-                const data = doc.data();
-                document.getElementById('itemForm').style.display = 'grid';
-                document.getElementById('editItemId').value = id;
-                document.getElementById('itemName').value = data.name || '';
-                document.getElementById('itemNameEn').value = data.name_en || '';
-                document.getElementById('itemCategory').value = data.category || 'закуски';
-                document.getElementById('itemDesc').value = data.description || '';
-                document.getElementById('itemDescEn').value = data.description_en || '';
-                document.getElementById('itemPrice').value = data.price || '';
-                document.getElementById('itemStock').value = data.stock || '';
-                document.getElementById('itemImage').value = '';
-                document.getElementById('saveItemBtn').textContent = '💾 Зберегти';
-                document.getElementById('showAddForm').style.display = 'none';
-            } catch (e) {
-                alert('Помилка завантаження страви');
-            }
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
         }
 
-        async function deleteItem(id) {
-            if (!checkAuth()) return;
-            if (!confirm('Видалити цю страву?')) return;
-            try {
-                await db.collection('menu').doc(id).delete();
-                loadMenuItems();
-            } catch (e) {
-                alert('Помилка видалення');
-            }
+        async function compressImage(file, maxWidth = 800, quality = 0.7) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = (height * maxWidth) / width;
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const compressed = canvas.toDataURL('image/jpeg', quality);
+                        resolve(compressed);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
         }
 
         // ============================================================
-        // 📦 ЗАМОВЛЕННЯ
+        // 📦 ЗАМОВЛЕННЯ (з повним управлінням)
         // ============================================================
         async function loadOrders() {
             if (!checkAuth()) return;
@@ -980,13 +960,38 @@
                 let html = '';
                 snapshot.forEach(doc => {
                     const data = doc.data();
+                    const status = data.status || 'new';
+                    const statusMap = { new: 'Нове', approved: 'Прийнято', rejected: 'Відхилено' };
+                    const statusClass = { new: 'status-new', approved: 'status-approved', rejected: 'status-rejected' };
                     html += `
                             <div class="order-item">
                                 <div class="order-header">
-                                    <span><strong>${data.itemName || 'Без назви'}</strong> × ${data.quantity || 1}</span>
-                                    <span class="order-total">${data.total || data.price || 0} ₴</span>
-                                    <span class="order-date">${data.date ? new Date(data.date).toLocaleDateString('uk-UA') : '—'}</span>
-                                    <span class="order-status status-${data.status || 'paid'}">${data.status === 'paid' ? 'Оплачено' : 'Очікує'}</span>
+                                    <span class="order-name">${data.clientName || 'Без імені'}</span>
+                                    <span>📞 ${data.clientPhone || '—'}</span>
+                                    <span class="order-status ${statusClass[status] || 'status-new'}">${statusMap[status] || 'Нове'}</span>
+                                </div>
+                                <div style="font-size:14px;color:#6a6a6a;margin:4px 0;">
+                                    <strong>${data.itemName || 'Без назви'}</strong> × ${data.quantity || 1} = ${data.total || data.price || 0} ₴
+                                </div>
+                                <div style="font-size:14px;color:#6a6a6a;margin:4px 0;">
+                                    📍 ${data.clientAddress || 'Самовивіз'}
+                                </div>
+                                ${data.clientComment && data.clientComment !== '—' ? `<div style="font-size:14px;color:#6a6a6a;margin:4px 0;">📝 ${data.clientComment}</div>` : ''}
+                                <div style="font-size:12px;color:#94a3b8;margin-top:4px;">
+                                    ${data.date ? new Date(data.date).toLocaleDateString('uk-UA') + ' ' + new Date(data.date).toLocaleTimeString('uk-UA', {hour:'2-digit',minute:'2-digit'}) : '—'}
+                                </div>
+                                <div class="order-actions">
+                                    ${status === 'new' ? `
+                                        <button onclick="updateOrderStatus('${doc.id}', 'approved')" style="background:#27ae60;color:white;">✅ Прийняти</button>
+                                        <button onclick="updateOrderStatus('${doc.id}', 'rejected')" style="background:#e67e22;color:white;">❌ Відхилити</button>
+                                    ` : ''}
+                                    ${status === 'approved' ? `
+                                        <button onclick="updateOrderStatus('${doc.id}', 'rejected')" style="background:#e67e22;color:white;">❌ Відхилити</button>
+                                    ` : ''}
+                                    ${status === 'rejected' ? `
+                                        <button onclick="updateOrderStatus('${doc.id}', 'approved')" style="background:#27ae60;color:white;">✅ Прийняти</button>
+                                    ` : ''}
+                                    <button onclick="deleteOrder('${doc.id}')" style="background:#e74c3c;color:white;">🗑 Видалити</button>
                                 </div>
                             </div>
                         `;
@@ -997,8 +1002,27 @@
             }
         }
 
+        async function updateOrderStatus(id, status) {
+            if (!checkAuth()) return;
+            try {
+                await db.collection('orders').doc(id).update({ status });
+                loadOrders();
+                updateBadges();
+            } catch (e) { alert('Помилка'); }
+        }
+
+        async function deleteOrder(id) {
+            if (!checkAuth()) return;
+            if (!confirm('Видалити замовлення?')) return;
+            try {
+                await db.collection('orders').doc(id).delete();
+                loadOrders();
+                updateBadges();
+            } catch (e) { alert('Помилка'); }
+        }
+
         // ============================================================
-        // 📅 БРОНЮВАННЯ (з повним управлінням)
+        // 📅 БРОНЮВАННЯ
         // ============================================================
         async function loadBookings() {
             if (!checkAuth()) return;
@@ -1064,7 +1088,7 @@
         }
 
         // ============================================================
-        // ⭐ ВІДГУКИ (з повним управлінням)
+        // ⭐ ВІДГУКИ
         // ============================================================
         async function loadReviewsAdmin() {
             if (!checkAuth()) return;
@@ -1139,7 +1163,7 @@
         async function updateBadges() {
             if (!checkAuth()) return;
             try {
-                const ordersSnap = await db.collection('orders').where('status', '==', 'pending').get();
+                const ordersSnap = await db.collection('orders').where('status', '==', 'new').get();
                 const ordersBadge = document.getElementById('ordersBadge');
                 if (ordersSnap.size > 0) { ordersBadge.style.display = 'inline';
                     ordersBadge.textContent = ordersSnap.size; } else { ordersBadge.style.display = 'none'; }
@@ -1178,9 +1202,9 @@
         // 🚀 ЗАПУСК
         // ============================================================
         console.log('🛡️ Адмінка La Table завантажена!');
-        console.log('✅ Бронювання: Просмотрено / Відхилити / Видалити');
-        console.log('✅ Відгуки: Схвалити / Відхилити / Видалити');
-        console.log('✅ Меню: додані поля для перекладу (укр/англ)');
+        console.log('📦 Замовлення: Прийняти / Відхилити / Видалити');
+        console.log('📅 Бронювання: Просмотрено / Відхилити / Видалити');
+        console.log('⭐ Відгуки: Схвалити / Відхилити / Видалити');
     </script>
 </body>
 </html>
