@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адмінка — La Table</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f8f6f3;
+            color: #2c2c2c;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: #1a1a1a;
+            color: white;
+            padding: 15px 0;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .logo span {
+            color: #d4a373;
+        }
+        .btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-site {
+            background: #d4a373;
+            color: white;
+        }
+        .btn-site:hover {
+            background: #c4956a;
+        }
+        .btn-add {
+            background: #27ae60;
+            color: white;
+        }
+        .btn-add:hover {
+            background: #219a52;
+        }
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+        .btn-edit:hover {
+            background: #2980b9;
+        }
+        .btn-save {
+            background: #1a1a1a;
+            color: white;
+        }
+        .btn-save:hover {
+            background: #2a2a2a;
+        }
+        .btn-cancel {
+            background: #95a5a6;
+            color: white;
+        }
+        .btn-cancel:hover {
+            background: #7f8c8d;
+        }
+        .btn-approve {
+            background: #27ae60;
+            color: white;
+        }
+        .btn-approve:hover {
+            background: #219a52;
+        }
+        .btn-reject {
+            background: #e67e22;
+            color: white;
+        }
+        .btn-reject:hover {
+            background: #d68910;
+        }
+        .btn-logout {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-logout:hover {
+            background: #c0392b;
+        }
+        .btn-viewed {
+            background: #8e44ad;
+            color: white;
+        }
+        .btn-viewed:hover {
+            background: #732d91;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a2a1a 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-size: 36px;
+        }
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            margin-bottom: 30px;
+        }
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .panel-header h2 {
+            font-size: 22px;
+        }
+        .panel-header .badge {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .tabs button {
+            padding: 10px 24px;
+            border: 2px solid #dce5ed;
+            border-radius: 30px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+            color: #2c2c2c;
+            position: relative;
+        }
+        .tabs button:hover {
+            border-color: #d4a373;
+        }
+        .tabs button.active {
+            background: #d4a373;
+            color: white;
+            border-color: #d4a373;
+        }
+        .tabs button .tab-badge {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 1px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .form-project {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f6f3;
+            border-radius: 16px;
+            border: 2px dashed #dce5ed;
+        }
+        .form-project .full-width {
+            grid-column: 1 / -1;
+        }
+        .form-project label {
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .form-project input,
+        .form-project textarea,
+        .form-project select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #dce5ed;
+            border-radius: 12px;
+            font-size: 15px;
+            background: white;
+        }
+        .form-project input:focus,
+        .form-project textarea:focus,
+        .form-project select:focus {
+            border-color: #d4a373;
+            outline: none;
+        }
+        .form-project .file-input input[type="file"] {
+            padding: 8px 0;
+            border: none;
+            width: 100%;
+        }
+        .form-project .help-text {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 4px;
+        }
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            grid-column: 1 / -1;
+        }
+        .form-actions .btn {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .menu-table th {
+            text-align: left;
+            padding: 10px 8px;
+            background: #f8f6f3;
+            border-bottom: 2px solid #dce5ed;
+        }
+        .menu-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #eeeae5;
+            vertical-align: middle;
+        }
+        .menu-table .item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .menu-table .actions {
+            display: flex;
+            gap: 6px;
+        }
+        .menu-table .actions button {
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .review-item,
+        .booking-item,
+        .order-item {
+            border: 1px solid #eeeae5;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: #fcfbf9;
+        }
+        .review-item .review-header,
+        .booking-item .booking-header,
+        .order-item .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .review-item .review-name,
+        .booking-item .booking-name,
+        .order-item .order-name {
+            font-weight: 700;
+            font-size: 17px;
+        }
+        .review-item .review-stars {
+            color: #f39c12;
+            font-size: 16px;
+        }
+        .review-item .review-date,
+        .booking-item .booking-date,
+        .order-item .order-date {
+            color: #7f8c8d;
+            font-size: 13px;
+        }
+        .review-item .review-text {
+            margin-top: 6px;
+            color: #5a6e7e;
+            font-style: italic;
+        }
+        .review-item .review-status,
+        .booking-item .booking-status,
+        .order-item .order-status {
+            display: inline-block;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .review-status.status-pending {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        .review-status.status-approved {
+            background: #d5f5e3;
+            color: #1a7a42;
+        }
+        .review-status.status-rejected {
+            background: #fadbd8;
+            color: #922b21;
+        }
+        .booking-status.status-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .booking-status.status-viewed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .booking-status.status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .order-status.status-paid {
+            background: #d5f5e3;
+            color: #1a7a42;
+        }
+        .order-status.status-pending {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        .review-item .review-actions,
+        .booking-item .booking-actions,
+        .order-item .order-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .review-item .review-actions button,
+        .booking-item .booking-actions button,
+        .order-item .order-actions button {
+            border: none;
+            padding: 5px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+        .login-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-overlay.active {
+            display: flex;
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+        .login-box h2 {
+            margin-bottom: 8px;
+        }
+        .login-box .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #dce5ed;
+            border-radius: 14px;
+            font-size: 16px;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+        .login-box input:focus {
+            border-color: #d4a373;
+            outline: none;
+        }
+        .login-box .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .login-box .btn-login:hover {
+            background: #2a2a2a;
+        }
+        .login-box .btn-login:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .login-box .error {
+            color: #e74c3c;
+            margin-bottom: 12px;
+            display: none;
+            font-size: 14px;
+            padding: 8px 12px;
+            background: #fde8e8;
+            border-radius: 8px;
+        }
+        .login-box .error.show {
+            display: block;
+        }
+        .login-box .loading-spinner {
+            display: none;
+            margin: 10px auto;
+            width: 30px;
+            height: 30px;
+            border: 4px solid #dce5ed;
+            border-top-color: #d4a373;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .login-box .loading-spinner.active {
+            display: block;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @media (max-width: 768px) {
+            .form-project {
+                grid-template-columns: 1fr;
+            }
+            .menu-table {
+                font-size: 12px;
+            }
+            .menu-table th,
+            .menu-table td {
+                padding: 6px 4px;
+            }
+            .menu-table .item-img {
+                width: 40px;
+                height: 40px;
+            }
+            .tabs button {
+                font-size: 13px;
+                padding: 8px 16px;
+            }
+            .login-box {
+                padding: 25px;
+            }
+        }
+        @media (max-width: 480px) {
+            .menu-table .actions {
+                flex-direction: column;
+            }
+            .menu-table .actions button {
+                padding: 4px 10px;
+                font-size: 11px;
+            }
+            .tabs button {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">La <span>Table</span> <span style="font-size:13px;opacity:0.7;">| Адмінка</span></div>
+            <div>
+                <button class="btn btn-site" onclick="window.location.href='restaurant.html'"><i class="fas fa-store"></i> На сайт</button>
+                <button class="btn btn-logout" id="logoutBtn" style="display:none;" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1><i class="fas fa-shield-alt"></i> Панель управління</h1>
+            <p>Керування меню, замовленнями, бронюваннями та відгуками</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="tabs" id="tabButtons">
+            <button class="active" data-tab="menu"><i class="fas fa-utensils"></i> Меню</button>
+            <button data-tab="orders"><i class="fas fa-shopping-cart"></i> Замовлення <span class="tab-badge" id="ordersBadge" style="display:none;">0</span></button>
+            <button data-tab="bookings"><i class="fas fa-calendar-check"></i> Бронювання <span class="tab-badge" id="bookingsBadge" style="display:none;">0</span></button>
+            <button data-tab="reviews"><i class="fas fa-star"></i> Відгуки <span class="tab-badge" id="reviewsBadge" style="display:none;">0</span></button>
+        </div>
+
+        <!-- ===== МЕНЮ ===== -->
+        <div class="tab-content active" id="tabMenu">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-utensils"></i> Управління меню</h2>
+                    <button class="btn btn-add" id="showAddForm"><i class="fas fa-plus"></i> Додати страву</button>
+                </div>
+
+                <div class="form-project" id="itemForm" style="display:none;">
+                    <div class="full-width">
+                        <label>Назва (укр) *</label>
+                        <input type="text" id="itemName" placeholder="Наприклад: Стейк Рібай">
+                    </div>
+                    <div class="full-width">
+                        <label>Name (eng) *</label>
+                        <input type="text" id="itemNameEn" placeholder="E.g.: Ribeye steak">
+                    </div>
+                    <div>
+                        <label>Категорія *</label>
+                        <select id="itemCategory">
+                            <option value="закуски">Закуски</option>
+                            <option value="основне">Основне</option>
+                            <option value="десерти">Десерти</option>
+                            <option value="напої">Напої</option>
+                        </select>
+                    </div>
+                    <div class="full-width">
+                        <label>Фото</label>
+                        <div class="file-input">
+                            <input type="file" id="itemImage" accept="image/*">
+                            <div class="help-text">Виберіть фото для страви</div>
+                        </div>
+                    </div>
+                    <div class="full-width">
+                        <label>Опис (укр)</label>
+                        <textarea id="itemDesc" rows="2" placeholder="Опис страви..."></textarea>
+                    </div>
+                    <div class="full-width">
+                        <label>Description (eng)</label>
+                        <textarea id="itemDescEn" rows="2" placeholder="Dish description..."></textarea>
+                    </div>
+                    <div>
+                        <label>Ціна (₴) *</label>
+                        <input type="number" id="itemPrice" placeholder="1200" min="0">
+                    </div>
+                    <div>
+                        <label>Доступно порцій *</label>
+                        <input type="number" id="itemStock" placeholder="10" min="0">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-save" id="saveItemBtn"><i class="fas fa-save"></i> Зберегти</button>
+                        <button class="btn btn-cancel" id="cancelItemBtn">Скасувати</button>
+                        <input type="hidden" id="editItemId" value="">
+                    </div>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="menu-table">
+                        <thead>
+                            <tr>
+                                <th>Фото</th>
+                                <th>Назва</th>
+                                <th>Категорія</th>
+                                <th>Ціна</th>
+                                <th>В наявності</th>
+                                <th>Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menuTableBody">
+                            <tr><td colspan="6" style="text-align:center;padding:30px;color:#7f8c8d;">Завантаження...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ЗАМОВЛЕННЯ ===== -->
+        <div class="tab-content" id="tabOrders">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-shopping-cart"></i> Замовлення</h2>
+                </div>
+                <div id="ordersContainer">
+                    <p style="color:#7f8c8d;text-align:center;padding:20px 0;">Завантаження...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== БРОНЮВАННЯ ===== -->
+        <div class="tab-content" id="tabBookings">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-calendar-check"></i> Бронювання</h2>
+                </div>
+                <div id="bookingsContainer">
+                    <p style="color:#7f8c8d;text-align:center;padding:20px 0;">Завантаження...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ВІДГУКИ ===== -->
+        <div class="tab-content" id="tabReviews">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-star" style="color:#f39c12;"></i> Відгуки</h2>
+                </div>
+                <div id="reviewsContainer">
+                    <p style="color:#7f8c8d;text-align:center;padding:20px 0;">Завантаження...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== МОДАЛКА ВХОДУ ===== -->
+    <div class="login-overlay active" id="loginModal">
+        <div class="login-box">
+            <h2><i class="fas fa-lock"></i> Вхід в адмінку</h2>
+            <p class="subtitle">Введіть email та пароль для доступу</p>
+            <div class="error" id="loginError">Невірний email або пароль!</div>
+            <div class="loading-spinner" id="loginSpinner"></div>
+            <input type="email" id="loginEmail" placeholder="admin@ваш-сайт.ua" onkeydown="if(event.key==='Enter') login()">
+            <input type="password" id="loginPassword" placeholder="Пароль" onkeydown="if(event.key==='Enter') login()">
+            <button class="btn-login" id="loginBtn" onclick="login()"><i class="fas fa-sign-in-alt"></i> Войти</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+    <script>
+        // ============================================================
+        // 🔥 FIREBASE
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyDbiy_fGMM9RWlpXaHZEljqOFXV2c4B2Ek",
+            authDomain: "la-table-5753f.firebaseapp.com",
+            projectId: "la-table-5753f",
+            storageBucket: "la-table-5753f.firebasestorage.app",
+            messagingSenderId: "732930168041",
+            appId: "1:732930168041:web:3866ef7a778de95967cc78"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // ============================================================
+        // 🔐 АВТОРИЗАЦІЯ
+        // ============================================================
+        let currentUser = null;
+
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorEl = document.getElementById('loginError');
+            const spinner = document.getElementById('loginSpinner');
+            const loginBtn = document.getElementById('loginBtn');
+
+            if (!email || !password) {
+                errorEl.textContent = '❌ Введіть email та пароль!';
+                errorEl.className = 'error show';
+                return;
+            }
+
+            errorEl.className = 'error';
+            spinner.className = 'loading-spinner active';
+            loginBtn.disabled = true;
+
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    currentUser = userCredential.user;
+                    spinner.className = 'loading-spinner';
+                    loginBtn.disabled = false;
+                    document.getElementById('loginModal').classList.remove('active');
+                    document.getElementById('logoutBtn').style.display = 'inline-block';
+                    loadAllData();
+                })
+                .catch((error) => {
+                    spinner.className = 'loading-spinner';
+                    loginBtn.disabled = false;
+                    let msg = 'Невірний email або пароль!';
+                    if (error.code === 'auth/user-not-found') msg = '❌ Користувача не знайдено!';
+                    else if (error.code === 'auth/wrong-password') msg = '❌ Невірний пароль!';
+                    else if (error.code === 'auth/too-many-requests') msg = '❌ Забагато спроб. Зачекайте.';
+                    else if (error.code === 'auth/invalid-email') msg = '❌ Невірний формат email!';
+                    errorEl.textContent = msg;
+                    errorEl.className = 'error show';
+                });
+        }
+
+        function logout() {
+            auth.signOut().then(() => {
+                currentUser = null;
+                document.getElementById('logoutBtn').style.display = 'none';
+                document.getElementById('loginModal').classList.add('active');
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+            });
+        }
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('loginModal').classList.remove('active');
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                loadAllData();
+            } else {
+                document.getElementById('loginModal').classList.add('active');
+                document.getElementById('logoutBtn').style.display = 'none';
+            }
+        });
+
+        function checkAuth() {
+            if (!currentUser) {
+                document.getElementById('loginModal').classList.add('active');
+                return false;
+            }
+            return true;
+        }
+
+        // ============================================================
+        // 📋 ЗАВАНТАЖЕННЯ ВСІХ ДАНИХ
+        // ============================================================
+        async function loadAllData() {
+            if (!checkAuth()) return;
+            await loadMenuItems();
+            await loadOrders();
+            await loadBookings();
+            await loadReviewsAdmin();
+            updateBadges();
+        }
+
+        // ============================================================
+        // 🍕 УПРАВЛІННЯ МЕНЮ
+        // ============================================================
+        async function loadMenuItems() {
+            if (!checkAuth()) return;
+            try {
+                const snapshot = await db.collection('menu').orderBy('category').get();
+                const tbody = document.getElementById('menuTableBody');
+                if (snapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:#7f8c8d;">Страв поки немає</td></tr>';
+                    return;
+                }
+                let html = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    html += `
+                            <tr>
+                                <td><img src="${data.image || 'https://via.placeholder.com/60/1a1a1a/ffffff?text=?'}" class="item-img" onerror="this.src='https://via.placeholder.com/60/1a1a1a/ffffff?text=?'"></td>
+                                <td><strong>${data.name || 'Без назви'}</strong></td>
+                                <td><span class="category-badge">${data.category || 'Без категорії'}</span></td>
+                                <td>${data.price || 0} ₴</td>
+                                <td>${data.stock || 0}</td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="btn-edit" onclick="editItem('${doc.id}')"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-danger" onclick="deleteItem('${doc.id}')"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                });
+                tbody.innerHTML = html;
+            } catch (e) {
+                console.error('Помилка завантаження меню:', e);
+            }
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        async function compressImage(file, maxWidth = 800, quality = 0.7) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = (height * maxWidth) / width;
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const compressed = canvas.toDataURL('image/jpeg', quality);
+                        resolve(compressed);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.getElementById('showAddForm').addEventListener('click', function() {
+            if (!checkAuth()) return;
+            document.getElementById('itemForm').style.display = 'grid';
+            document.getElementById('editItemId').value = '';
+            document.getElementById('itemName').value = '';
+            document.getElementById('itemNameEn').value = '';
+            document.getElementById('itemCategory').value = 'закуски';
+            document.getElementById('itemDesc').value = '';
+            document.getElementById('itemDescEn').value = '';
+            document.getElementById('itemPrice').value = '';
+            document.getElementById('itemStock').value = '';
+            document.getElementById('itemImage').value = '';
+            document.getElementById('saveItemBtn').textContent = '➕ Додати';
+            document.getElementById('showAddForm').style.display = 'none';
+        });
+
+        document.getElementById('cancelItemBtn').addEventListener('click', function() {
+            document.getElementById('itemForm').style.display = 'none';
+            document.getElementById('showAddForm').style.display = 'inline-block';
+        });
+
+        document.getElementById('saveItemBtn').addEventListener('click', async function() {
+            if (!checkAuth()) return;
+
+            const name = document.getElementById('itemName').value.trim();
+            const nameEn = document.getElementById('itemNameEn').value.trim();
+            const category = document.getElementById('itemCategory').value;
+            const description = document.getElementById('itemDesc').value.trim();
+            const descriptionEn = document.getElementById('itemDescEn').value.trim();
+            const price = parseInt(document.getElementById('itemPrice').value);
+            const stock = parseInt(document.getElementById('itemStock').value);
+            const editId = document.getElementById('editItemId').value;
+            const imageFile = document.getElementById('itemImage').files[0];
+
+            if (!name) { alert('❌ Введіть назву страви (укр)!'); return; }
+            if (!nameEn) { alert('❌ Enter dish name (eng)!'); return; }
+            if (!price || price <= 0) { alert('❌ Введіть коректну ціну!'); return; }
+            if (isNaN(stock) || stock < 0) { alert('❌ Введіть коректну кількість!'); return; }
+
+            let image = 'https://via.placeholder.com/400x300/1a1a1a/ffffff?text=?';
+
+            if (imageFile) {
+                const compressed = await compressImage(imageFile, 800, 0.7);
+                image = compressed;
+            } else if (editId) {
+                try {
+                    const doc = await db.collection('menu').doc(editId).get();
+                    if (doc.exists && doc.data().image) {
+                        image = doc.data().image;
+                    }
+                } catch (e) {}
+            }
+
+            const data = {
+                name,
+                name_en: nameEn,
+                category,
+                description,
+                description_en: descriptionEn,
+                price,
+                stock,
+                image
+            };
+
+            try {
+                if (editId) {
+                    await db.collection('menu').doc(editId).update(data);
+                    alert('✅ Страву оновлено!');
+                } else {
+                    await db.collection('menu').add(data);
+                    alert('✅ Страву додано!');
+                }
+                document.getElementById('itemForm').style.display = 'none';
+                document.getElementById('showAddForm').style.display = 'inline-block';
+                loadMenuItems();
+            } catch (e) {
+                alert('❌ Помилка збереження: ' + e.message);
+            }
+        });
+
+        async function editItem(id) {
+            if (!checkAuth()) return;
+            try {
+                const doc = await db.collection('menu').doc(id).get();
+                if (!doc.exists) return;
+                const data = doc.data();
+                document.getElementById('itemForm').style.display = 'grid';
+                document.getElementById('editItemId').value = id;
+                document.getElementById('itemName').value = data.name || '';
+                document.getElementById('itemNameEn').value = data.name_en || '';
+                document.getElementById('itemCategory').value = data.category || 'закуски';
+                document.getElementById('itemDesc').value = data.description || '';
+                document.getElementById('itemDescEn').value = data.description_en || '';
+                document.getElementById('itemPrice').value = data.price || '';
+                document.getElementById('itemStock').value = data.stock || '';
+                document.getElementById('itemImage').value = '';
+                document.getElementById('saveItemBtn').textContent = '💾 Зберегти';
+                document.getElementById('showAddForm').style.display = 'none';
+            } catch (e) {
+                alert('Помилка завантаження страви');
+            }
+        }
+
+        async function deleteItem(id) {
+            if (!checkAuth()) return;
+            if (!confirm('Видалити цю страву?')) return;
+            try {
+                await db.collection('menu').doc(id).delete();
+                loadMenuItems();
+            } catch (e) {
+                alert('Помилка видалення');
+            }
+        }
+
+        // ============================================================
+        // 📦 ЗАМОВЛЕННЯ
+        // ============================================================
+        async function loadOrders() {
+            if (!checkAuth()) return;
+            try {
+                const snapshot = await db.collection('orders').orderBy('date', 'desc').get();
+                const container = document.getElementById('ordersContainer');
+                if (snapshot.empty) {
+                    container.innerHTML = '<p style="color:#7f8c8d;text-align:center;padding:20px 0;">Замовлень поки немає</p>';
+                    return;
+                }
+                let html = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    html += `
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <span><strong>${data.itemName || 'Без назви'}</strong> × ${data.quantity || 1}</span>
+                                    <span class="order-total">${data.total || data.price || 0} ₴</span>
+                                    <span class="order-date">${data.date ? new Date(data.date).toLocaleDateString('uk-UA') : '—'}</span>
+                                    <span class="order-status status-${data.status || 'paid'}">${data.status === 'paid' ? 'Оплачено' : 'Очікує'}</span>
+                                </div>
+                            </div>
+                        `;
+                });
+                container.innerHTML = html;
+            } catch (e) {
+                console.error('Помилка завантаження замовлень:', e);
+            }
+        }
+
+        // ============================================================
+        // 📅 БРОНЮВАННЯ (з повним управлінням)
+        // ============================================================
+        async function loadBookings() {
+            if (!checkAuth()) return;
+            try {
+                const snapshot = await db.collection('bookings').orderBy('date', 'desc').get();
+                const container = document.getElementById('bookingsContainer');
+                if (snapshot.empty) {
+                    container.innerHTML = '<p style="color:#7f8c8d;text-align:center;padding:20px 0;">Бронювань поки немає</p>';
+                    return;
+                }
+                let html = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const status = data.status || 'new';
+                    const statusMap = { new: 'Нова', viewed: 'Просмотрена', rejected: 'Відхилена' };
+                    const statusClass = { new: 'status-new', viewed: 'status-viewed', rejected: 'status-rejected' };
+                    html += `
+                            <div class="booking-item">
+                                <div class="booking-header">
+                                    <span class="booking-name">${data.name || 'Без імені'}</span>
+                                    <span>${data.guests || '?'} гостей</span>
+                                    <span>${data.date || '—'} ${data.time || ''}</span>
+                                    <span class="booking-date">📞 ${data.phone || '—'}</span>
+                                    <span class="booking-status ${statusClass[status] || 'status-new'}">${statusMap[status] || 'Нова'}</span>
+                                </div>
+                                ${data.note && data.note !== '—' ? `<div style="margin-top:4px;font-size:14px;color:#6a6a6a;">📝 ${data.note}</div>` : ''}
+                                <div class="booking-actions">
+                                    ${status === 'new' ? `
+                                        <button onclick="updateBookingStatus('${doc.id}', 'viewed')" style="background:#8e44ad;color:white;">👁️ Просмотрено</button>
+                                        <button onclick="updateBookingStatus('${doc.id}', 'rejected')" style="background:#e67e22;color:white;">❌ Відхилити</button>
+                                    ` : ''}
+                                    ${status === 'viewed' ? `
+                                        <button onclick="updateBookingStatus('${doc.id}', 'rejected')" style="background:#e67e22;color:white;">❌ Відхилити</button>
+                                    ` : ''}
+                                    <button onclick="deleteBooking('${doc.id}')" style="background:#e74c3c;color:white;">🗑 Видалити</button>
+                                </div>
+                            </div>
+                        `;
+                });
+                container.innerHTML = html;
+            } catch (e) {
+                console.error('Помилка завантаження бронювань:', e);
+            }
+        }
+
+        async function updateBookingStatus(id, status) {
+            if (!checkAuth()) return;
+            try {
+                await db.collection('bookings').doc(id).update({ status });
+                loadBookings();
+                updateBadges();
+            } catch (e) { alert('Помилка'); }
+        }
+
+        async function deleteBooking(id) {
+            if (!checkAuth()) return;
+            if (!confirm('Видалити бронювання?')) return;
+            try {
+                await db.collection('bookings').doc(id).delete();
+                loadBookings();
+                updateBadges();
+            } catch (e) { alert('Помилка'); }
+        }
+
+        // ============================================================
+        // ⭐ ВІДГУКИ (з повним управлінням)
+        // ============================================================
+        async function loadReviewsAdmin() {
+            if (!checkAuth()) return;
+            try {
+                const snapshot = await db.collection('reviews').orderBy('date', 'desc').get();
+                const container = document.getElementById('reviewsContainer');
+                if (snapshot.empty) {
+                    container.innerHTML = '<p style="color:#7f8c8d;text-align:center;padding:20px 0;">Відгуків поки немає</p>';
+                    return;
+                }
+                let html = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const status = data.status || 'pending';
+                    const statusMap = { pending: 'На перевірці', approved: 'Схвалено', rejected: 'Відхилено' };
+                    const statusClass = { pending: 'status-pending', approved: 'status-approved',
+                        rejected: 'status-rejected' };
+                    const stars = '⭐'.repeat(data.rating) + '☆'.repeat(5 - data.rating);
+                    html += `
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <span class="review-name">${data.name || 'Анонім'}</span>
+                                    <span class="review-stars">${stars}</span>
+                                    <span class="review-date">${data.date ? new Date(data.date).toLocaleDateString('uk-UA') : '—'}</span>
+                                    <span class="review-status ${statusClass[status] || 'status-pending'}">${statusMap[status] || 'На перевірці'}</span>
+                                </div>
+                                <div class="review-text">"${data.text}"</div>
+                                <div class="review-actions">
+                                    ${status === 'pending' ? `
+                                        <button onclick="updateReviewStatus('${doc.id}', 'approved')" style="background:#27ae60;color:white;">✅ Схвалити</button>
+                                        <button onclick="updateReviewStatus('${doc.id}', 'rejected')" style="background:#e67e22;color:white;">❌ Відхилити</button>
+                                    ` : ''}
+                                    ${status === 'approved' ? `
+                                        <button onclick="updateReviewStatus('${doc.id}', 'rejected')" style="background:#e67e22;color:white;">❌ Відхилити</button>
+                                    ` : ''}
+                                    ${status === 'rejected' ? `
+                                        <button onclick="updateReviewStatus('${doc.id}', 'approved')" style="background:#27ae60;color:white;">✅ Схвалити</button>
+                                    ` : ''}
+                                    <button onclick="deleteReview('${doc.id}')" style="background:#e74c3c;color:white;">🗑 Видалити</button>
+                                </div>
+                            </div>
+                        `;
+                });
+                container.innerHTML = html;
+            } catch (e) {
+                console.error('Помилка завантаження відгуків:', e);
+            }
+        }
+
+        async function updateReviewStatus(id, status) {
+            if (!checkAuth()) return;
+            try {
+                await db.collection('reviews').doc(id).update({ status });
+                loadReviewsAdmin();
+                updateBadges();
+            } catch (e) { alert('Помилка'); }
+        }
+
+        async function deleteReview(id) {
+            if (!checkAuth()) return;
+            if (!confirm('Видалити відгук?')) return;
+            try {
+                await db.collection('reviews').doc(id).delete();
+                loadReviewsAdmin();
+                updateBadges();
+            } catch (e) { alert('Помилка'); }
+        }
+
+        // ============================================================
+        // 🔔 БЕЙДЖІ
+        // ============================================================
+        async function updateBadges() {
+            if (!checkAuth()) return;
+            try {
+                const ordersSnap = await db.collection('orders').where('status', '==', 'pending').get();
+                const ordersBadge = document.getElementById('ordersBadge');
+                if (ordersSnap.size > 0) { ordersBadge.style.display = 'inline';
+                    ordersBadge.textContent = ordersSnap.size; } else { ordersBadge.style.display = 'none'; }
+
+                const bookingsSnap = await db.collection('bookings').where('status', '==', 'new').get();
+                const bookingsBadge = document.getElementById('bookingsBadge');
+                if (bookingsSnap.size > 0) { bookingsBadge.style.display = 'inline';
+                    bookingsBadge.textContent = bookingsSnap.size; } else { bookingsBadge.style.display = 'none'; }
+
+                const reviewsSnap = await db.collection('reviews').where('status', '==', 'pending').get();
+                const reviewsBadge = document.getElementById('reviewsBadge');
+                if (reviewsSnap.size > 0) { reviewsBadge.style.display = 'inline';
+                    reviewsBadge.textContent = reviewsSnap.size; } else { reviewsBadge.style.display = 'none'; }
+            } catch (e) {}
+        }
+
+        // ============================================================
+        // 📋 ТАБИ
+        // ============================================================
+        document.querySelectorAll('.tabs button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!checkAuth()) return;
+                document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                const tabId = this.dataset.tab;
+                document.getElementById('tab' + tabId.charAt(0).toUpperCase() + tabId.slice(1)).classList.add(
+                'active');
+                if (tabId === 'orders') loadOrders();
+                if (tabId === 'bookings') loadBookings();
+                if (tabId === 'reviews') loadReviewsAdmin();
+            });
+        });
+
+        // ============================================================
+        // 🚀 ЗАПУСК
+        // ============================================================
+        console.log('🛡️ Адмінка La Table завантажена!');
+        console.log('✅ Бронювання: Просмотрено / Відхилити / Видалити');
+        console.log('✅ Відгуки: Схвалити / Відхилити / Видалити');
+        console.log('✅ Меню: додані поля для перекладу (укр/англ)');
+    </script>
+</body>
+</html>
