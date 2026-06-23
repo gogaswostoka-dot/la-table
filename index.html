@@ -7,6 +7,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
+        /* ============================================================
+           RESET & BASE
+           ============================================================ */
         * {
             margin: 0;
             padding: 0;
@@ -31,6 +34,9 @@
             font-family: 'Playfair Display', serif;
         }
 
+        /* ============================================================
+           HEADER
+           ============================================================ */
         header {
             display: flex;
             justify-content: space-between;
@@ -167,6 +173,9 @@
             margin-top: 8px;
         }
 
+        /* ============================================================
+           HERO
+           ============================================================ */
         .hero-restaurant {
             min-height: 90vh;
             display: flex;
@@ -210,6 +219,9 @@
             transform: scale(1.02);
         }
 
+        /* ============================================================
+           MENU
+           ============================================================ */
         .menu-section {
             padding: 80px 0;
             background: #fff;
@@ -319,6 +331,9 @@
             cursor: not-allowed;
         }
 
+        /* ============================================================
+           ABOUT
+           ============================================================ */
         .about-section {
             padding: 80px 0;
             background: #fcf9f6;
@@ -348,6 +363,9 @@
             font-weight: 600;
         }
 
+        /* ============================================================
+           BOOKING
+           ============================================================ */
         .booking-section {
             padding: 80px 0;
             background: #1a1a1a;
@@ -420,6 +438,9 @@
             font-weight: 600;
         }
 
+        /* ============================================================
+           REVIEWS
+           ============================================================ */
         .reviews-section {
             padding: 80px 0;
             background: #fff;
@@ -440,6 +461,7 @@
             padding: 24px;
             border-radius: 16px;
             border: 1px solid #eeeae5;
+            text-align: center;  /* ← ЦЕНТРИРУЕМ ВЕСЬ КАРД */
         }
         .review-card .stars {
             color: #f59e0b;
@@ -449,15 +471,21 @@
             font-style: italic;
             color: #1a1a1a;
             margin-bottom: 12px;
+            text-align: center;  /* ← ЦЕНТРИРУЕМ ТЕКСТ */
         }
         .review-card .author {
             font-weight: 600;
+            text-align: center;
         }
         .review-card .role {
             color: #6a6a6a;
             font-size: 14px;
+            text-align: center;
         }
 
+        /* ============================================================
+           REVIEW FORM
+           ============================================================ */
         .review-form-section {
             padding: 60px 0;
             background: #fcf9f6;
@@ -523,6 +551,9 @@
             font-weight: 600;
         }
 
+        /* ============================================================
+           FOOTER
+           ============================================================ */
         footer {
             background: #0f0f0f;
             color: #94a3b8;
@@ -548,6 +579,9 @@
             color: #d4a373;
         }
 
+        /* ============================================================
+           MODAL PAYMENT
+           ============================================================ */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -752,11 +786,11 @@
         <div class="container">
             <div class="logo">La <span>Table</span></div>
             <nav>
-                <a href="#menu">Меню</a>
-                <a href="#about">Про нас</a>
-                <a href="#reviews">Відгуки</a>
-                <a href="#booking">Бронювання</a>
-                <button class="btn-nav" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Забронювати</button>
+                <a href="#menu" data-lang="menu">Меню</a>
+                <a href="#about" data-lang="about">Про нас</a>
+                <a href="#reviews" data-lang="reviews">Відгуки</a>
+                <a href="#booking" data-lang="booking">Бронювання</a>
+                <button class="btn-nav" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})" data-lang="book_btn">Забронювати</button>
                 <div class="lang-selector">
                     <button class="active" data-lang="uk">UA</button>
                     <button data-lang="en">EN</button>
@@ -769,10 +803,10 @@
     </header>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="#menu" onclick="closeMobileMenu()">Меню</a>
-        <a href="#about" onclick="closeMobileMenu()">Про нас</a>
-        <a href="#reviews" onclick="closeMobileMenu()">Відгуки</a>
-        <a href="#booking" onclick="closeMobileMenu()">Бронювання</a>
+        <a href="#menu" onclick="closeMobileMenu()" data-lang="menu">Меню</a>
+        <a href="#about" onclick="closeMobileMenu()" data-lang="about">Про нас</a>
+        <a href="#reviews" onclick="closeMobileMenu()" data-lang="reviews">Відгуки</a>
+        <a href="#booking" onclick="closeMobileMenu()" data-lang="booking">Бронювання</a>
         <div class="lang-selector">
             <button class="active" data-lang="uk">UA</button>
             <button data-lang="en">EN</button>
@@ -782,22 +816,22 @@
     <section class="hero-restaurant">
         <div>
             <h1 class="hero-title">La <span>Table</span></h1>
-            <p>Французька кухня в самому серці міста. Затишок, вишуканість та гастрономічне задоволення.</p>
-            <button class="btn-hero" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Дивитися меню</button>
+            <p data-lang="hero_desc">Французька кухня в самому серці міста. Затишок, вишуканість та гастрономічне задоволення.</p>
+            <button class="btn-hero" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})" data-lang="hero_btn">Дивитися меню</button>
         </div>
     </section>
 
     <section class="menu-section" id="menu">
         <div class="container">
-            <h2>Наше меню</h2>
-            <p class="subtitle">Авторські страви від шеф-кухаря з найкращих продуктів</p>
+            <h2 data-lang="menu_title">Наше меню</h2>
+            <p class="subtitle" data-lang="menu_subtitle">Авторські страви від шеф-кухаря з найкращих продуктів</p>
 
             <div class="menu-tabs" id="menuTabs">
-                <button class="active" data-category="all">Усі</button>
-                <button data-category="закуски">Закуски</button>
-                <button data-category="основне">Основне</button>
-                <button data-category="десерти">Десерти</button>
-                <button data-category="напої">Напої</button>
+                <button class="active" data-category="all" data-lang="filter_all">Усі</button>
+                <button data-category="закуски" data-lang="filter_snacks">Закуски</button>
+                <button data-category="основне" data-lang="filter_main">Основне</button>
+                <button data-category="десерти" data-lang="filter_desserts">Десерти</button>
+                <button data-category="напої" data-lang="filter_drinks">Напої</button>
             </div>
 
             <div class="menu-grid" id="menuGrid">
@@ -811,11 +845,11 @@
             <div class="about-grid">
                 <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&h=600&fit=crop&crop=center" alt="Інтер'єр ресторану" />
                 <div>
-                    <h2>Про ресторан <span class="highlight">La Table</span></h2>
-                    <p>Ми створюємо простір, де кожен гість почувається особливим. Французька кухня у нашому виконанні — це поєднання класичних рецептів та сучасних технологій.</p>
-                    <p>Інгредієнти ми обираємо з любов'ю: тільки свіжі, сезонні продукти від найкращих фермерів. Кожна страва — це маленький витвір мистецтва.</p>
-                    <p><span class="highlight">Години роботи:</span> Щодня з 12:00 до 23:00</p>
-                    <p><span class="highlight">Адреса:</span> вул. Французька, 15, Париж</p>
+                    <h2 data-lang="about_title">Про ресторан <span class="highlight">La Table</span></h2>
+                    <p data-lang="about_text1">Ми створюємо простір, де кожен гість почувається особливим. Французька кухня у нашому виконанні — це поєднання класичних рецептів та сучасних технологій.</p>
+                    <p data-lang="about_text2">Інгредієнти ми обираємо з любов'ю: тільки свіжі, сезонні продукти від найкращих фермерів. Кожна страва — це маленький витвір мистецтва.</p>
+                    <p><span class="highlight" data-lang="hours_label">Години роботи:</span> <span data-lang="hours">Щодня з 12:00 до 23:00</span></p>
+                    <p><span class="highlight" data-lang="address_label">Адреса:</span> <span data-lang="address">вул. Французька, 15, Париж</span></p>
                 </div>
             </div>
         </div>
@@ -823,27 +857,27 @@
 
     <section class="booking-section" id="booking">
         <div class="container">
-            <h2>Забронюйте столик</h2>
-            <p class="subtitle">Ми чекаємо на вас! Заповніть форму, і ми підтвердимо бронювання протягом години.</p>
+            <h2 data-lang="booking_title">Забронюйте столик</h2>
+            <p class="subtitle" data-lang="booking_subtitle">Ми чекаємо на вас! Заповніть форму, і ми підтвердимо бронювання протягом години.</p>
 
             <div class="booking-form" id="bookingForm">
-                <input type="text" id="bookingName" placeholder="Ваше ім'я *" required />
-                <input type="tel" id="bookingPhone" placeholder="Номер телефону *" required />
-                <input type="email" id="bookingEmail" placeholder="Email" />
+                <input type="text" id="bookingName" placeholder="Ваше ім'я *" data-lang="booking_name" required />
+                <input type="tel" id="bookingPhone" placeholder="Номер телефону *" data-lang="booking_phone" required />
+                <input type="email" id="bookingEmail" placeholder="Email" data-lang="booking_email" />
                 <div style="display:flex; gap:12px; flex-wrap:wrap;">
                     <input type="date" id="bookingDate" style="flex:1;" />
                     <input type="time" id="bookingTime" style="flex:1;" />
                 </div>
-                <select id="bookingGuests">
-                    <option value="1">1 гість</option>
-                    <option value="2" selected>2 гостя</option>
-                    <option value="3">3 гостя</option>
-                    <option value="4">4 гостя</option>
-                    <option value="5">5 гостей</option>
-                    <option value="6+">6+ гостей</option>
+                <select id="bookingGuests" data-lang="booking_guests">
+                    <option value="1" data-lang="guests_1">1 гість</option>
+                    <option value="2" selected data-lang="guests_2">2 гостя</option>
+                    <option value="3" data-lang="guests_3">3 гостя</option>
+                    <option value="4" data-lang="guests_4">4 гостя</option>
+                    <option value="5" data-lang="guests_5">5 гостей</option>
+                    <option value="6+" data-lang="guests_6">6+ гостей</option>
                 </select>
-                <textarea id="bookingNote" rows="3" placeholder="Особливі побажання (алергії, особливі дати...)"></textarea>
-                <button type="button" onclick="submitBooking()">Забронювати</button>
+                <textarea id="bookingNote" rows="3" placeholder="Особливі побажання (алергії, особливі дати...)" data-lang="booking_note"></textarea>
+                <button type="button" onclick="submitBooking()" data-lang="book_submit">Забронювати</button>
                 <div class="success-msg" id="bookingSuccess">✅ Бронювання надіслано! Ми зв'яжемося з вами.</div>
             </div>
         </div>
@@ -851,7 +885,7 @@
 
     <section class="reviews-section" id="reviews">
         <div class="container">
-            <h2>Відгуки гостей</h2>
+            <h2 data-lang="reviews_title">Відгуки гостей</h2>
             <div class="reviews-grid" id="reviewsGrid">
                 <!-- Загружаются из Firebase -->
             </div>
@@ -860,10 +894,10 @@
 
     <section class="review-form-section" id="writeReview">
         <div class="container">
-            <h2>Залишити відгук</h2>
-            <p class="subtitle">Поділіться враженням про наш ресторан</p>
+            <h2 data-lang="review_form_title">Залишити відгук</h2>
+            <p class="subtitle" data-lang="review_form_subtitle">Поділіться враженням про наш ресторан</p>
             <div class="review-form-wrapper">
-                <input type="text" id="reviewName" placeholder="Ваше ім'я *" />
+                <input type="text" id="reviewName" placeholder="Ваше ім'я *" data-lang="review_form_name" />
                 <select id="reviewRating">
                     <option value="5">⭐⭐⭐⭐⭐</option>
                     <option value="4">⭐⭐⭐⭐</option>
@@ -871,8 +905,8 @@
                     <option value="2">⭐⭐</option>
                     <option value="1">⭐</option>
                 </select>
-                <textarea id="reviewText" rows="4" placeholder="Ваш відгук..."></textarea>
-                <button onclick="submitReview()">Надіслати відгук</button>
+                <textarea id="reviewText" rows="4" placeholder="Ваш відгук..." data-lang="review_form_text"></textarea>
+                <button onclick="submitReview()" data-lang="review_form_submit">Надіслати відгук</button>
                 <div class="success-msg" id="reviewSuccess">✅ Дякуємо! Ваш відгук надіслано на перевірку.</div>
             </div>
         </div>
@@ -881,14 +915,14 @@
     <footer>
         <div class="container">
             <div class="footer-logo">La <span>Table</span></div>
-            <p style="margin:16px 0 12px;">вул. Французька, 15, Париж | +33 7 80 30 46 79</p>
+            <p style="margin:16px 0 12px;" data-lang="footer_address">вул. Французька, 15, Париж | +33 7 80 30 46 79</p>
             <p>
                 <a href="#"><i class="fab fa-instagram"></i></a>
                 <a href="#"><i class="fab fa-facebook"></i></a>
                 <a href="#"><i class="fab fa-youtube"></i></a>
                 <a href="#"><i class="fab fa-telegram"></i></a>
             </p>
-            <p style="margin-top:16px; font-size:13px; opacity:0.6;">© 2025 La Table. Всі права захищені.</p>
+            <p style="margin-top:16px; font-size:13px; opacity:0.6;" data-lang="footer_copyright">© 2025 La Table. Всі права захищені.</p>
         </div>
     </footer>
 
@@ -896,7 +930,7 @@
         <div class="modal-box">
             <div id="paymentForm">
                 <div class="modal-icon"><i class="fas fa-credit-card"></i></div>
-                <h3>Оформлення замовлення</h3>
+                <h3 data-lang="order_title">Оформлення замовлення</h3>
                 <div class="order-summary" id="orderSummary">Стейк Рібай — 2400 ₴</div>
                 <div class="total" id="totalAmount">2400 ₴</div>
                 <div class="qty-control">
@@ -904,24 +938,24 @@
                     <span class="qty-display" id="qtyDisplay">1</span>
                     <button onclick="changeQty(1)">+</button>
                 </div>
-                <input class="card-input" type="text" placeholder="Номер картки" value="4242 4242 4242 4242" />
+                <input class="card-input" type="text" placeholder="Номер картки" data-lang="card_number" value="4242 4242 4242 4242" />
                 <div class="row">
-                    <input class="card-input" type="text" placeholder="ММ/РР" value="12/26" />
-                    <input class="card-input" type="text" placeholder="CVC" value="123" />
+                    <input class="card-input" type="text" placeholder="ММ/РР" data-lang="card_expiry" value="12/26" />
+                    <input class="card-input" type="text" placeholder="CVC" data-lang="card_cvc" value="123" />
                 </div>
-                <input class="card-input" type="text" placeholder="Ім'я на картці" value="IVAN IVANOV" />
+                <input class="card-input" type="text" placeholder="Ім'я на картці" data-lang="card_name" value="IVAN IVANOV" />
                 <button class="pay-btn" id="payBtn" onclick="processPayment()">
-                    <i class="fas fa-lock"></i> Оплатити
+                    <i class="fas fa-lock"></i> <span data-lang="pay_btn">Оплатити</span>
                 </button>
-                <div class="secure"><i class="fas fa-shield-alt"></i> Захищене з'єднання</div>
-                <div class="close-btn" onclick="closePayment()">Скасувати</div>
+                <div class="secure"><i class="fas fa-shield-alt"></i> <span data-lang="secure">Захищене з'єднання</span></div>
+                <div class="close-btn" onclick="closePayment()" data-lang="cancel">Скасувати</div>
             </div>
 
             <div class="success-msg" id="successMsg">
                 <div class="icon"><i class="fas fa-check-circle"></i></div>
-                <h3>Замовлення оформлено! 🎉</h3>
-                <p>Дякуємо! Ми готуємо ваше замовлення. Чекаємо на вас у ресторані.</p>
-                <button class="pay-btn" onclick="closePayment()" style="margin-top:16px;">Чудово!</button>
+                <h3 data-lang="order_success">Замовлення оформлено! 🎉</h3>
+                <p data-lang="order_success_text">Дякуємо! Ми готуємо ваше замовлення. Чекаємо на вас у ресторані.</p>
+                <button class="pay-btn" onclick="closePayment()" style="margin-top:16px;" data-lang="ok_btn">Чудово!</button>
             </div>
         </div>
     </div>
@@ -931,7 +965,7 @@
 
     <script>
         // ============================================================
-        // 🔥 FIREBASE (ТВОЙ НОВЫЙ ПРОЕКТ)
+        // 🔥 FIREBASE
         // ============================================================
         const firebaseConfig = {
             apiKey: "AIzaSyDbiy_fGMM9RWlpXaHZEljqOFXV2c4B2Ek",
@@ -950,12 +984,124 @@
         // ============================================================
         const translations = {
             uk: {
+                menu: 'Меню',
+                about: 'Про нас',
+                reviews: 'Відгуки',
+                booking: 'Бронювання',
+                book_btn: 'Забронювати',
+                hero_desc: 'Французька кухня в самому серці міста. Затишок, вишуканість та гастрономічне задоволення.',
+                hero_btn: 'Дивитися меню',
+                menu_title: 'Наше меню',
+                menu_subtitle: 'Авторські страви від шеф-кухаря з найкращих продуктів',
+                filter_all: 'Усі',
+                filter_snacks: 'Закуски',
+                filter_main: 'Основне',
+                filter_desserts: 'Десерти',
+                filter_drinks: 'Напої',
+                about_title: 'Про ресторан',
+                about_text1: 'Ми створюємо простір, де кожен гість почувається особливим. Французька кухня у нашому виконанні — це поєднання класичних рецептів та сучасних технологій.',
+                about_text2: 'Інгредієнти ми обираємо з любов\'ю: тільки свіжі, сезонні продукти від найкращих фермерів. Кожна страва — це маленький витвір мистецтва.',
+                hours_label: 'Години роботи:',
+                hours: 'Щодня з 12:00 до 23:00',
+                address_label: 'Адреса:',
+                address: 'вул. Французька, 15, Париж',
+                booking_title: 'Забронюйте столик',
+                booking_subtitle: 'Ми чекаємо на вас! Заповніть форму, і ми підтвердимо бронювання протягом години.',
+                booking_name: "Ваше ім'я *",
+                booking_phone: 'Номер телефону *',
+                booking_email: 'Email',
+                booking_guests: 'Кількість гостей',
+                guests_1: '1 гість',
+                guests_2: '2 гостя',
+                guests_3: '3 гостя',
+                guests_4: '4 гостя',
+                guests_5: '5 гостей',
+                guests_6: '6+ гостей',
+                booking_note: 'Особливі побажання (алергії, особливі дати...)',
+                book_submit: 'Забронювати',
+                reviews_title: 'Відгуки гостей',
+                review_form_title: 'Залишити відгук',
+                review_form_subtitle: 'Поділіться враженням про наш ресторан',
+                review_form_name: "Ваше ім'я *",
+                review_form_text: 'Ваш відгук...',
+                review_form_submit: 'Надіслати відгук',
+                footer_address: 'вул. Французька, 15, Париж | +33 7 80 30 46 79',
+                footer_copyright: '© 2025 La Table. Всі права захищені.',
+                order_title: 'Оформлення замовлення',
                 order_btn: 'Замовити',
-                out_of_stock: 'Немає в наявності'
+                pay_btn: 'Оплатити',
+                secure: 'Захищене з\'єднання',
+                cancel: 'Скасувати',
+                order_success: 'Замовлення оформлено! 🎉',
+                order_success_text: 'Дякуємо! Ми готуємо ваше замовлення. Чекаємо на вас у ресторані.',
+                ok_btn: 'Чудово!',
+                card_number: 'Номер картки',
+                card_expiry: 'ММ/РР',
+                card_cvc: 'CVC',
+                card_name: "Ім'я на картці",
+                out_of_stock: 'Немає в наявності',
+                available: 'В наявності:',
+                portions: 'порцій'
             },
             en: {
+                menu: 'Menu',
+                about: 'About us',
+                reviews: 'Reviews',
+                booking: 'Booking',
+                book_btn: 'Book a table',
+                hero_desc: 'French cuisine in the heart of the city. Coziness, elegance and gastronomic pleasure.',
+                hero_btn: 'View menu',
+                menu_title: 'Our menu',
+                menu_subtitle: "Chef's signature dishes made from the best ingredients",
+                filter_all: 'All',
+                filter_snacks: 'Snacks',
+                filter_main: 'Main',
+                filter_desserts: 'Desserts',
+                filter_drinks: 'Drinks',
+                about_title: 'About the restaurant',
+                about_text1: "We create a space where every guest feels special. French cuisine in our interpretation is a combination of classic recipes and modern technologies.",
+                about_text2: "We select ingredients with love: only fresh, seasonal products from the best farmers. Each dish is a small work of art.",
+                hours_label: 'Opening hours:',
+                hours: 'Daily from 12:00 to 23:00',
+                address_label: 'Address:',
+                address: '15 French Street, Paris',
+                booking_title: 'Book a table',
+                booking_subtitle: "We're waiting for you! Fill out the form and we'll confirm your booking within an hour.",
+                booking_name: 'Your name *',
+                booking_phone: 'Phone number *',
+                booking_email: 'Email',
+                booking_guests: 'Number of guests',
+                guests_1: '1 guest',
+                guests_2: '2 guests',
+                guests_3: '3 guests',
+                guests_4: '4 guests',
+                guests_5: '5 guests',
+                guests_6: '6+ guests',
+                booking_note: 'Special wishes (allergies, special dates...)',
+                book_submit: 'Book',
+                reviews_title: "Guests' reviews",
+                review_form_title: 'Leave a review',
+                review_form_subtitle: 'Share your experience about our restaurant',
+                review_form_name: 'Your name *',
+                review_form_text: 'Your review...',
+                review_form_submit: 'Send review',
+                footer_address: '15 French Street, Paris | +33 7 80 30 46 79',
+                footer_copyright: '© 2025 La Table. All rights reserved.',
+                order_title: 'Order confirmation',
                 order_btn: 'Order',
-                out_of_stock: 'Out of stock'
+                pay_btn: 'Pay',
+                secure: 'Secure connection',
+                cancel: 'Cancel',
+                order_success: 'Order confirmed! 🎉',
+                order_success_text: 'Thank you! We are preparing your order. We look forward to seeing you at the restaurant.',
+                ok_btn: 'Great!',
+                card_number: 'Card number',
+                card_expiry: 'MM/YY',
+                card_cvc: 'CVC',
+                card_name: 'Name on card',
+                out_of_stock: 'Out of stock',
+                available: 'In stock:',
+                portions: 'portions'
             }
         };
 
@@ -971,7 +1117,18 @@
                 const snapshot = await db.collection('menu').orderBy('category').get();
                 menuItems = [];
                 snapshot.forEach(doc => {
-                    menuItems.push({ id: doc.id, ...doc.data() });
+                    const data = doc.data();
+                    menuItems.push({
+                        id: doc.id,
+                        name: data.name || '',
+                        name_en: data.name_en || '',
+                        description: data.description || '',
+                        description_en: data.description_en || '',
+                        price: data.price || 0,
+                        stock: data.stock || 0,
+                        category: data.category || 'закуски',
+                        image: data.image || 'https://via.placeholder.com/400x300/1a1a1a/ffffff?text=?'
+                    });
                 });
                 renderMenu('all');
             } catch (e) {
@@ -991,18 +1148,26 @@
                 return;
             }
 
+            const lang = currentLang;
+
             grid.innerHTML = items.map(item => {
+                // ЕСЛИ АНГЛИЙСКОГО НЕТ — ПОКАЗЫВАЕМ УКРАИНСКИЙ
+                const name = lang === 'uk' ? item.name : (item.name_en || item.name);
+                const desc = lang === 'uk' ? item.description : (item.description_en || item.description);
                 const outOfStock = item.stock <= 0;
                 const btnText = outOfStock ?
-                    (translations[currentLang]?.out_of_stock || 'Немає в наявності') :
-                    (translations[currentLang]?.order_btn || 'Замовити');
+                    (translations[lang]?.out_of_stock || 'Немає в наявності') :
+                    (translations[lang]?.order_btn || 'Замовити');
+                const stockText = outOfStock ?
+                    (translations[lang]?.out_of_stock || 'Немає в наявності') :
+                    `${translations[lang]?.available || 'В наявності:'} <span>${item.stock}</span> ${translations[lang]?.portions || 'порцій'}`;
                 return `
                         <div class="menu-item">
-                            <img class="item-image" src="${item.image || 'https://via.placeholder.com/400x300/1a1a1a/ffffff?text=?'}" alt="${item.name}" />
-                            <div class="item-name">${item.name}</div>
-                            <div class="item-desc">${item.description || ''}</div>
+                            <img class="item-image" src="${item.image}" alt="${name}" />
+                            <div class="item-name">${name}</div>
+                            <div class="item-desc">${desc || ''}</div>
                             <div class="item-price">${item.price} ₴</div>
-                            <div class="item-stock">${outOfStock ? '❌ Немає в наявності' : `✅ В наявності: <span>${item.stock}</span> порцій`}</div>
+                            <div class="item-stock">${outOfStock ? '❌ ' + (translations[lang]?.out_of_stock || 'Немає в наявності') : '✅ ' + stockText}</div>
                             <button class="btn-order" onclick="openPayment('${item.id}')" ${outOfStock ? 'disabled' : ''}>
                                 ${btnText}
                             </button>
@@ -1038,13 +1203,16 @@
             selectedItemData = item;
             selectedQty = 1;
 
-            document.getElementById('orderSummary').textContent = `${item.name} — ${item.price} ₴`;
+            const name = currentLang === 'uk' ? item.name : (item.name_en || item.name);
+
+            document.getElementById('orderSummary').textContent = `${name} — ${item.price} ₴`;
             document.getElementById('totalAmount').textContent = `${item.price * selectedQty} ₴`;
             document.getElementById('qtyDisplay').textContent = selectedQty;
             document.getElementById('paymentForm').style.display = 'block';
             document.getElementById('successMsg').style.display = 'none';
             document.getElementById('payBtn').disabled = false;
-            document.getElementById('payBtn').innerHTML = '<i class="fas fa-lock"></i> Оплатити';
+            document.getElementById('payBtn').innerHTML = '<i class="fas fa-lock"></i> ' + (translations[currentLang]
+                ?.pay_btn || 'Оплатити');
             document.getElementById('paymentModal').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -1073,10 +1241,10 @@
 
             setTimeout(async () => {
                 try {
-                    // Зберігаємо замовлення
                     await db.collection('orders').add({
                         itemId: selectedItemId,
-                        itemName: selectedItemData.name,
+                        itemName: currentLang === 'uk' ? selectedItemData.name : (selectedItemData.name_en ||
+                            selectedItemData.name),
                         price: selectedItemData.price,
                         quantity: selectedQty,
                         total: totalPrice,
@@ -1085,7 +1253,6 @@
                         source: 'restaurant'
                     });
 
-                    // Оновлюємо кількість у меню
                     await db.collection('menu').doc(selectedItemId).update({
                         stock: selectedItemData.stock - selectedQty
                     });
@@ -1093,7 +1260,6 @@
                     document.getElementById('paymentForm').style.display = 'none';
                     document.getElementById('successMsg').style.display = 'block';
 
-                    // Оновлюємо меню
                     await loadMenu();
 
                     localStorage.setItem('restaurant_order', JSON.stringify({
@@ -1105,7 +1271,7 @@
                 } catch (error) {
                     alert('❌ Помилка оплати. Спробуйте ще раз.');
                     btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-lock"></i> Оплатити';
+                    btn.innerHTML = '<i class="fas fa-lock"></i> ' + (translations[currentLang]?.pay_btn || 'Оплатити');
                 }
             }, 1500);
         }
@@ -1223,6 +1389,58 @@
         }
 
         // ============================================================
+        // 🌍 ПЕРЕКЛЮЧЕННЯ МОВИ
+        // ============================================================
+        function setLanguage(lang) {
+            currentLang = lang;
+
+            document.querySelectorAll('.lang-selector button').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.dataset.lang;
+                if (translations[lang] && translations[lang][key] !== undefined) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = translations[lang][key];
+                    } else if (el.tagName === 'SELECT') {
+                        // обрабатываем позже
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            const selectGuests = document.getElementById('bookingGuests');
+            if (selectGuests) {
+                const options = selectGuests.querySelectorAll('option');
+                options.forEach(opt => {
+                    const key = opt.dataset.lang;
+                    if (translations[lang] && translations[lang][key]) {
+                        opt.textContent = translations[lang][key];
+                    }
+                });
+            }
+
+            document.querySelectorAll('#menuTabs button[data-lang]').forEach(btn => {
+                const key = btn.dataset.lang;
+                if (translations[lang] && translations[lang][key] !== undefined) {
+                    btn.textContent = translations[lang][key];
+                }
+            });
+
+            renderMenu(document.querySelector('#menuTabs .active')?.dataset.category || 'all');
+
+            localStorage.setItem('restaurant_lang', lang);
+        }
+
+        document.querySelectorAll('.lang-selector button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                setLanguage(this.dataset.lang);
+            });
+        });
+
+        // ============================================================
         // 🍔 БУРГЕР-МЕНЮ
         // ============================================================
         const burgerBtn = document.getElementById('burgerBtn');
@@ -1258,14 +1476,19 @@
         // ============================================================
         // 🚀 ЗАПУСК
         // ============================================================
+        const savedLang = localStorage.getItem('restaurant_lang');
+        if (savedLang && translations[savedLang]) {
+            setLanguage(savedLang);
+        } else {
+            setLanguage('uk');
+        }
+
         loadMenu();
         loadReviews();
 
         console.log('🍕 La Table — ресторанний сайт запущено!');
-        console.log('📦 Firebase проект: la-table-5753f');
-        console.log('📋 Колекції: menu, orders, bookings, reviews');
-        console.log('💳 Тестова картка: 4242 4242 4242 4242');
-        console.log('✅ Ви можете керувати меню через адмінку!');
+        console.log('✅ Якщо немає англійського перекладу — показується український текст');
+        console.log('📝 Відгуки по центру!');
     </script>
 </body>
 </html>
