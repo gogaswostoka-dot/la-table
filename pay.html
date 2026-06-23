@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата — La Table</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8f6f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .payment-box {
+            max-width: 400px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .payment-box .icon {
+            font-size: 64px;
+            color: #d4a373;
+            margin-bottom: 12px;
+        }
+        .payment-box h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .payment-box .subtitle {
+            color: #6a6a6a;
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+        .payment-box .amount {
+            font-size: 32px;
+            font-weight: 800;
+            color: #d4a373;
+            margin-bottom: 24px;
+        }
+        #liqpay_form {
+            width: 100%;
+        }
+        #liqpay_form button {
+            width: 100%;
+            padding: 16px;
+            background: #d4a373;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        #liqpay_form button:hover {
+            background: #c4956a;
+            transform: scale(1.01);
+        }
+        .secure {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 16px;
+        }
+        .secure i {
+            color: #22c55e;
+        }
+        .test-mode {
+            display: inline-block;
+            background: #fef9e7;
+            color: #b7950b;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-box">
+        <div class="icon"><i class="fas fa-credit-card"></i></div>
+        <div class="test-mode">🧪 Тестовий режим</div>
+        <h2>Оплата замовлення</h2>
+        <p class="subtitle">Підписка Про — 990 ₴ / місяць</p>
+        <div class="amount">990 ₴</div>
+
+        <!-- ===== ФОРМА LIQPAY ===== -->
+        <form id="liqpay_form" method="POST" action="https://www.liqpay.ua/api/3/checkout" accept-charset="utf-8">
+            <input type="hidden" name="data" id="liqpay_data" value="" />
+            <input type="hidden" name="signature" id="liqpay_signature" value="" />
+            <button type="submit"><i class="fas fa-lock"></i> Оплатити</button>
+        </form>
+
+        <div class="secure"><i class="fas fa-shield-alt"></i> Захищене з'єднання</div>
+        <p style="font-size:12px; color:#94a3b8; margin-top:12px;">
+            Тестові картки: 4149 6293 1494 1177 (Visa) або 5555 5555 5555 4444 (Mastercard)
+        </p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script>
+        // ============================================================
+        //  ТВОІ КЛЮЧІ
+        // ============================================================
+        const public_key = 'sandbox_i23573207474';
+        const private_key = 'sandbox_XNoJPf8eFYjBAHmycSnzZiEs1hJEPfBjteQ1b7kw';
+
+        // ============================================================
+        //  ДАНІ ПЛАТЕЖУ
+        // ============================================================
+        const orderData = {
+            version: 3,
+            public_key: public_key,
+            action: 'pay',
+            amount: '990',
+            currency: 'UAH',
+            description: 'Підписка Про — 990 ₴',
+            order_id: 'order_' + Math.floor(Date.now() / 1000),
+            sandbox: 1, // 1 — тест, 0 — бойовий
+            result_url: 'https://ТВІЙ-САЙТ.ua/success.html', // ← ЗАМІНИ НА СВІЙ URL
+            server_url: 'https://ТВІЙ-САЙТ.ua/server.php',   // ← ЗАМІНИ НА СВІЙ URL (можна поки не використовувати)
+        };
+
+        // ============================================================
+        //  ГЕНЕРАЦІЯ ПІДПИСУ
+        // ============================================================
+        const data = btoa(JSON.stringify(orderData));
+        const signature = CryptoJS.SHA1(private_key + data + private_key).toString();
+
+        // ============================================================
+        //  ВСТАВЛЯЄМО В ФОРМУ
+        // ============================================================
+        document.getElementById('liqpay_data').value = data;
+        document.getElementById('liqpay_signature').value = signature;
+
+        console.log('✅ Форма LiqPay готова!');
+        console.log('📦 Дані:', orderData);
+    </script>
+</body>
+</html>
